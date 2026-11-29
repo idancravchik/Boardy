@@ -40,22 +40,17 @@ cGenerator.finish = function (code) { // אוסף הכל לקוד סופי
 
   return `${definitions}
 
-void setup() {
+  void setup() {
   ${setups}
 }
 
-void loop() {
+  void loop() {
   ${code}
 }
 `;
 };
 
-cGenerator.workspaceToCode = function (workspace) {
-  this.init(workspace);
-  const startBlock = workspace.getBlocksByType('start', false)[0];
-  const code = startBlock ? this.blockToCode(startBlock) : '';
-  return this.finish(code.trim());
-};
+
 
 // -------------------------------------------------------------
 

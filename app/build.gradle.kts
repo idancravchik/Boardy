@@ -36,7 +36,8 @@ android {
 
 dependencies {
     implementation(project(":FlashingService"))
-    implementation("androidx.vectordrawable:vectordrawable-seekable:1.0.0")
+    implementation(libs.okhttp)
+    implementation(libs.vectordrawable.seekable)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

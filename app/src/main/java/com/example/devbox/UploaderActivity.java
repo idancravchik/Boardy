@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.drawable.Animatable;
 import android.hardware.usb.UsbDevice;
 import android.media.MediaPlayer;
+import android.net.http.Proxy;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -21,6 +22,16 @@ import com.example.devbox.ui.UploadHoldButton;
 import com.flashingservice.Ch55xHidFlasher;
 import com.flashingservice.FlasherCallback;
 
+import java.io.IOException;
+
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+
 public class UploaderActivity extends AppCompatActivity {
 
     //-------------------אלמנטים----------------------------
@@ -36,6 +47,8 @@ public class UploaderActivity extends AppCompatActivity {
     //-------------------שירותים----------------------------
     private Ch55xHidFlasher flasher;
     private MediaPlayer mp;
+    private final OkHttpClient client = new OkHttpClient(); //קליינט שליחת בקשות HTTP
+    MediaType mediaType = MediaType.get("text/plain; charset=utf-8"); //קבוע סוג הקלט לבקשת HTTP
     //-------------------משתנים ותכונות---------------------
     enum UploaderState {
         CONNECTION_COMPILATION,
@@ -90,6 +103,7 @@ public class UploaderActivity extends AppCompatActivity {
             @Override
             public void onBoardDisconnected() {
                 Toast.makeText(UploaderActivity.this, "הלוח נותק", Toast.LENGTH_SHORT).show();
+                tvUploadCompleted.setVisibility(View.INVISIBLE);
                 device = null;
                 updateProcess(UploaderState.CONNECTION_COMPILATION);
             }
@@ -106,7 +120,9 @@ public class UploaderActivity extends AppCompatActivity {
             }
         });
         // חזרה לעמוד קודם
-        btnBack.setOnClickListener(v -> { startActivity(new Intent(UploaderActivity.this, EditorActivity.class));});
+        btnBack.setOnClickListener(v -> {
+            startActivity(new Intent(UploaderActivity.this, MainActivity.class));
+        });
         //חזרה למסך הבית
         btnHome.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -174,10 +190,32 @@ public class UploaderActivity extends AppCompatActivity {
     }
 
     private void compileCode() {
-        //לשלוח בקשת בריאות לAPI לראות אם הוא עובד.
-        //אם לא לשלוח טוסט שלא עובד ולחזור להתחלה
-        //אם כן לשלוח את ה cCode לשם ולקבל את המידע לתוך hexCode
-        //לעשות סאונדים ועיצובים של סיום ולעבור להעלאה
+        Log.d("UPLOADER", cCode);
+        RequestBody body = RequestBody.create(cCode, mediaType); //יוצר בקשה בפורמט הנכון מהקוד C
+        Request request = new Request.Builder().url("https://ccompilerv1.shirbut-design.com/compile?format=hex").post(body).build(); //בונה את הבקשה
+
+        client.newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(@NonNull Call call, @NonNull IOException e) {
+                Log.e("UPLOADER", "request failed", e);
+            }
+
+            @Override
+            public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
+                if (response.isSuccessful()) {
+                    Log.e("Uploader", "request error: " + response.body());
+                    hexCode = response.body().string();
+                    runOnUiThread(() -> {
+                        updateProcess(UploaderState.UPLOAD_READY);
+                    });
+
+
+                } else {
+                    Log.e("Uploader", "request error: " + response.code());
+                    Log.e("Uploader", "request error: " + response.body().string());
+                }
+            }
+        });
     }
 
 
