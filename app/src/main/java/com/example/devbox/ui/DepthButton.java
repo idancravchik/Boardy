@@ -395,18 +395,6 @@ public class DepthButton extends FrameLayout {
         return faceButton != null ? faceButton.getText() : "";
     }
 
-    public void setTextColor(int color) {
-        if (faceButton != null) {
-            faceButton.setTextColor(color);
-        }
-    }
-
-    public void setTextStyle(int typefaceStyle) {
-        if (faceButton != null) {
-            faceButton.setTypeface(faceButton.getTypeface(), typefaceStyle);
-        }
-    }
-
     public void setFontFamily(int fontResId) {
         if (faceButton != null && fontResId != 0) {
             try {
@@ -418,44 +406,6 @@ public class DepthButton extends FrameLayout {
         }
     }
 
-    public void setFaceColor(int color) {
-        if (faceButton != null) {
-            faceButton.setBackgroundTintList(ColorStateList.valueOf(color));
-        }
-    }
-
-    public void setShadowColor(int color) {
-        if (shadowView != null) {
-            GradientDrawable drawable = new GradientDrawable();
-            drawable.setShape(GradientDrawable.RECTANGLE);
-            drawable.setColor(color);
-            drawable.setCornerRadius(cornerRadius);
-            shadowView.setBackground(drawable);
-        }
-    }
-
-    public void setCornerRadius(float radiusPx) {
-        this.cornerRadius = radiusPx;
-        if (faceButton != null) {
-            faceButton.setCornerRadius((int) radiusPx);
-        }
-        if (shadowView != null && shadowView.getBackground() instanceof GradientDrawable) {
-            ((GradientDrawable) shadowView.getBackground()).setCornerRadius(radiusPx);
-        }
-    }
-
-    public void setStroke(int widthPx, int color) {
-        if (faceButton != null) {
-            faceButton.setStrokeWidth(widthPx);
-            faceButton.setStrokeColor(ColorStateList.valueOf(color));
-        }
-    }
-
-    public void setIconResource(int resId) {
-        if (faceButton != null) {
-            faceButton.setIconResource(resId);
-        }
-    }
 
     public void setIcon(Drawable icon) {
         if (faceButton != null) {
@@ -463,53 +413,6 @@ public class DepthButton extends FrameLayout {
         }
     }
 
-    public void setIconTint(int color) {
-        if (faceButton != null) {
-            faceButton.setIconTint(ColorStateList.valueOf(color));
-        }
-    }
-
-    public void setIconTint(ColorStateList tint) {
-        if (faceButton != null) {
-            faceButton.setIconTint(tint);
-        }
-    }
-
-    public void setIconGravity(int gravity) {
-        if (faceButton != null) {
-            faceButton.setIconGravity(mapIconGravity(gravity));
-        }
-    }
-
-    public void setIconSize(int sizePx) {
-        if (faceButton != null) {
-            faceButton.setIconSize(sizePx);
-        }
-    }
-
-    public void setIconPadding(int paddingPx) {
-        if (faceButton != null) {
-            faceButton.setIconPadding(paddingPx);
-        }
-    }
-
-    public void setMaxLines(int maxLines) {
-        if (faceButton != null) {
-            faceButton.setMaxLines(maxLines);
-        }
-    }
-
-    public void setSingleLine(boolean singleLine) {
-        if (faceButton != null) {
-            faceButton.setSingleLine(singleLine);
-        }
-    }
-
-    public void setEllipsize(TextUtils.TruncateAt where) {
-        if (faceButton != null) {
-            faceButton.setEllipsize(where);
-        }
-    }
 
     @Override
     public void setEnabled(boolean enabled) {

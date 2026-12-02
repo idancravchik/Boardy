@@ -15,11 +15,8 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -59,7 +56,7 @@ public class Ch55xHidFlasher {
         /**
          * Called when a CH552 board is connected, switched to HID Bootloader (if needed),
          * granted USB permission, and locked in bootloader mode via CMD_HELLO.
-         * Ready for manual {@link #flash(UsbDevice, String, FlasherCallback)}.
+         * Ready for manual {@link #flash(UsbDevice, byte[], FlasherCallback)}.
          */
         void onBoardReady(UsbDevice hidDevice);
 
@@ -85,6 +82,7 @@ public class Ch55xHidFlasher {
     private final Handler mainHandler;
 
     private BroadcastReceiver usbWatcherReceiver;
+    private BroadcastReceiver permissionReceiver;
     private BoardConnectionListener connectionListener;
     private volatile boolean isWatching = false;
     private volatile boolean isFlashing = false;
@@ -100,11 +98,18 @@ public class Ch55xHidFlasher {
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
+    private static final FlasherCallback NO_OP_CALLBACK = new FlasherCallback() {
+        @Override public void onProgress(int percent, int currentBytes, int totalBytes) {}
+        @Override public void onStatus(String message) {}
+        @Override public void onSuccess() {}
+        @Override public void onError(Throwable error) {}
+    };
+
     /**
      * Safely wraps callbacks so they are always delivered on Android's Main (UI) thread.
      */
     private FlasherCallback wrapMainThread(FlasherCallback callback) {
-        if (callback == null) return null;
+        if (callback == null) return NO_OP_CALLBACK;
         return new FlasherCallback() {
             @Override
             public void onProgress(int percent, int currentBytes, int totalBytes) {
@@ -129,25 +134,11 @@ public class Ch55xHidFlasher {
     }
 
     /**
-     * Finds connected CH552 HID Bootloader devices matching VID 0x1209 and PID 0xC55D.
+     * Finds a connected CH552 USB device matching VID 0x1209 and the given PID.
      */
-    public UsbDevice findConnectedDevice() {
-        HashMap<String, UsbDevice> deviceList = usbManager.getDeviceList();
-        for (UsbDevice device : deviceList.values()) {
-            if (device.getVendorId() == VENDOR_ID && device.getProductId() == PRODUCT_ID) {
-                return device;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Finds connected CH552 CDC Serial devices matching VID 0x1209 and PID 0xC550.
-     */
-    public UsbDevice findConnectedCdcDevice() {
-        HashMap<String, UsbDevice> deviceList = usbManager.getDeviceList();
-        for (UsbDevice device : deviceList.values()) {
-            if (device.getVendorId() == VENDOR_ID && device.getProductId() == CDC_PRODUCT_ID) {
+    public UsbDevice findDevice(int pid) {
+        for (UsbDevice device : usbManager.getDeviceList().values()) {
+            if (device.getVendorId() == VENDOR_ID && device.getProductId() == pid) {
                 return device;
             }
         }
@@ -160,7 +151,6 @@ public class Ch55xHidFlasher {
     public boolean hasPermission(UsbDevice device) {
         return usbManager.hasPermission(device);
     }
-
     /**
      * Requests USB permission from the user for the given device.
      */
@@ -181,16 +171,19 @@ public class Ch55xHidFlasher {
                 flags
         );
 
+        unregisterPermissionReceiver();
+
         BroadcastReceiver receiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent intent) {
                 if (ACTION_USB_PERMISSION.equals(intent.getAction())) {
-                    context.unregisterReceiver(this);
+                    unregisterPermissionReceiver();
                     boolean granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false);
                     callback.onPermissionResult(granted);
                 }
             }
         };
+        permissionReceiver = receiver;
 
         IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -202,6 +195,20 @@ public class Ch55xHidFlasher {
         usbManager.requestPermission(device, permissionIntent);
     }
 
+    private void unregisterPermissionReceiver() {
+        if (permissionReceiver != null) {
+            unregisterReceiverQuietly(permissionReceiver);
+            permissionReceiver = null;
+        }
+    }
+
+    private void unregisterReceiverQuietly(BroadcastReceiver receiver) {
+        try {
+            context.unregisterReceiver(receiver);
+        } catch (IllegalArgumentException ignored) {
+            // Already unregistered
+        }
+    }
     /**
      * Starts watching for a CH552 board (either already connected or plugged in later).
      * Automatically handles CDC (0xC550) -> HID (0xC55D) reset, requests USB permission,
@@ -270,37 +277,40 @@ public class Ch55xHidFlasher {
         }
 
         if (usbWatcherReceiver != null) {
-            try {
-                context.unregisterReceiver(usbWatcherReceiver);
-            } catch (IllegalArgumentException ignored) {
-                // Already unregistered
-            }
+            unregisterReceiverQuietly(usbWatcherReceiver);
             usbWatcherReceiver = null;
         }
+        unregisterPermissionReceiver();
     }
 
+    /**
+     * Stops watching for USB events, unregisters any pending receivers, and shuts down the background executor.
+     * Call in Activity.onDestroy(). Do not reuse this instance after calling release().
+     */
+    public void release() {
+        stopWatchingBoard();
+        executor.shutdownNow();
+    }
     private void checkAlreadyConnectedBoard() {
         if (!isWatching || isFlashing) return;
 
-        UsbDevice hidDevice = findConnectedDevice();
+        UsbDevice hidDevice = findDevice(PRODUCT_ID);
         if (hidDevice != null) {
             handleHidDeviceAttached(hidDevice);
             return;
         }
 
-        UsbDevice cdcDevice = findConnectedCdcDevice();
+        UsbDevice cdcDevice = findDevice(CDC_PRODUCT_ID);
         if (cdcDevice != null) {
             handleCdcDeviceAttached(cdcDevice);
         }
     }
-
     private void cancelPendingDisconnect() {
         if (pendingDisconnectRunnable != null) {
             mainHandler.removeCallbacks(pendingDisconnectRunnable);
             pendingDisconnectRunnable = null;
         }
     }
-
     private void handleHidDeviceAttached(UsbDevice hidDevice) {
         if (!isWatching || isFlashing || isPreparingDevice) return;
         if (readyHidDevice != null && readyHidDevice.getDeviceId() == hidDevice.getDeviceId()) return;
@@ -345,21 +355,20 @@ public class Ch55xHidFlasher {
                     if (!isWatching) return;
 
                     // If bootloader timed out during permission dialog and jumped to CDC, catch it automatically
-                    UsbDevice cdcFallback = findConnectedCdcDevice();
+                    UsbDevice cdcFallback = findDevice(CDC_PRODUCT_ID);
                     if (cdcFallback != null) {
                         mainHandler.post(() -> handleCdcDeviceAttached(cdcFallback));
                         return;
                     }
 
                     BoardConnectionListener l = connectionListener;
-                    if (l != null && findConnectedDevice() != null) {
+                    if (l != null && findDevice(PRODUCT_ID) != null) {
                         mainHandler.post(() -> l.onError(e));
                     }
                 }
             });
         });
     }
-
     private void handleCdcDeviceAttached(UsbDevice cdcDevice) {
         if (!isWatching || isFlashing || isPreparingDevice || isResettingCdc) return;
 
@@ -388,7 +397,7 @@ public class Ch55xHidFlasher {
                     long startTime = System.currentTimeMillis();
                     while (isWatching && isResettingCdc && (System.currentTimeMillis() - startTime < 4000)) {
                         Thread.sleep(150);
-                        UsbDevice newHid = findConnectedDevice();
+                        UsbDevice newHid = findDevice(PRODUCT_ID);
                         if (newHid != null) {
                             mainHandler.post(() -> handleHidDeviceAttached(newHid));
                             return;
@@ -416,7 +425,6 @@ public class Ch55xHidFlasher {
             });
         });
     }
-
     private void handleDeviceDetached(UsbDevice detached) {
         if (!isWatching || isFlashing || isResettingCdc) return;
 
@@ -426,11 +434,11 @@ public class Ch55xHidFlasher {
                 pendingDisconnectRunnable = null;
                 if (!isWatching || isFlashing || isResettingCdc) return;
 
-                if (findConnectedDevice() == null && findConnectedCdcDevice() == null) {
+                if (findDevice(PRODUCT_ID) == null && findDevice(CDC_PRODUCT_ID) == null) {
                     readyHidDevice = null;
                     BoardConnectionListener l = connectionListener;
                     if (l != null) l.onBoardDisconnected();
-                } else if (findConnectedDevice() == null) {
+                } else if (findDevice(PRODUCT_ID) == null) {
                     // Board rebooted into CDC; re-trigger reset flow
                     readyHidDevice = null;
                     checkAlreadyConnectedBoard();
@@ -444,38 +452,10 @@ public class Ch55xHidFlasher {
      * Sends CMD_HELLO to the HID bootloader to confirm readiness and cancel its 4-second auto-jump timeout.
      */
     private void lockBootloaderWithHello(UsbDevice device) throws IOException {
-        UsbDeviceConnection connection = usbManager.openDevice(device);
-        if (connection == null) {
-            throw new IOException("Failed to open USB HID device for handshake.");
-        }
-        UsbInterface usbInterface = null;
-        try {
-            usbInterface = device.getInterface(0);
-            if (!connection.claimInterface(usbInterface, true)) {
-                throw new IOException("Failed to claim USB HID interface 0.");
-            }
-            UsbEndpoint epOut = null;
-            UsbEndpoint epIn = null;
-            for (int i = 0; i < usbInterface.getEndpointCount(); i++) {
-                UsbEndpoint ep = usbInterface.getEndpoint(i);
-                if (ep.getDirection() == UsbConstants.USB_DIR_OUT) {
-                    epOut = ep;
-                } else if (ep.getDirection() == UsbConstants.USB_DIR_IN) {
-                    epIn = ep;
-                }
-            }
-            if (epOut == null || epIn == null) {
-                throw new IOException("Required USB HID endpoints (IN/OUT) not found.");
-            }
-            transceive(connection, epOut, epIn, CMD_HELLO, (byte) 0, 0, new byte[0]);
-        } finally {
-            if (usbInterface != null) {
-                connection.releaseInterface(usbInterface);
-            }
-            connection.close();
+        try (HidSession session = openHidSession(device)) {
+            session.transceive(CMD_HELLO, (byte) 0, 0, new byte[0]);
         }
     }
-
     /**
      * Sends the magic reset byte to a connected CH552 CDC Serial device,
      * commanding it to disconnect USB and jump to the HID Bootloader at 0x2C00.
@@ -540,7 +520,6 @@ public class Ch55xHidFlasher {
             conn.close();
         }
     }
-
     private String describeConnectedUsbDevices() {
         HashMap<String, UsbDevice> list = usbManager.getDeviceList();
         if (list.isEmpty()) return "none";
@@ -551,222 +530,57 @@ public class Ch55xHidFlasher {
         }
         return sb.toString();
     }
-
     /**
-     * Reads an Intel HEX file from app assets.
-     */
-    public String readHexFromAssets(String fileName) throws IOException {
-        try (InputStream is = context.getAssets().open(fileName);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line).append("\n");
-            }
-            return sb.toString();
-        }
-    }
-
-    /**
-     * 1-Step Automatic Flashing:
-     * 1. Detects whether CH552 is in HID Bootloader mode (0xC55D) or CDC Serial mode (0xC550).
-     * 2. If in CDC Serial mode, triggers Auto-Reset and seamlessly waits for HID Bootloader.
-     * 3. Checks and requests USB permissions automatically.
-     * 4. Flashes the firmware in a background thread.
-     * 5. Delivers all callbacks safely on Android's Main (UI) thread!
-     */
-    public void flashAuto(String hexContent, FlasherCallback callback) {
-        FlasherCallback safeCallback = wrapMainThread(callback);
-
-        // Scenario 1: Device is already in HID Bootloader mode
-        UsbDevice hidDevice = findConnectedDevice();
-        if (hidDevice != null) {
-            flashDirect(hidDevice, hexContent, safeCallback);
-            return;
-        }
-
-        // Scenario 2: Device is running in CDC Serial mode
-        UsbDevice cdcDevice = findConnectedCdcDevice();
-        if (cdcDevice != null) {
-            if (safeCallback != null) {
-                safeCallback.onStatus("Found CH552 in CDC Serial mode. Requesting permission to switch to Bootloader...");
-            }
-
-            requestPermission(cdcDevice, granted -> {
-                if (!granted) {
-                    if (safeCallback != null) {
-                        safeCallback.onError(new IOException("CDC USB permission was denied by user."));
-                    }
-                    return;
-                }
-
-                executor.execute(() -> {
-                    try {
-                        if (safeCallback != null) {
-                            safeCallback.onStatus("Switching CH552 from Serial CDC to HID Bootloader...");
-                        }
-                        sendCdcReset(cdcDevice);
-
-                        // Wait for device to detach and re-enumerate as HID (VID: 0x1209, PID: 0xC55D)
-                        long startTime = System.currentTimeMillis();
-                        UsbDevice newHidDevice = null;
-                        while (System.currentTimeMillis() - startTime < 4000) {
-                            try {
-                                Thread.sleep(150);
-                            } catch (InterruptedException ignored) {}
-
-                            newHidDevice = findConnectedDevice();
-                            if (newHidDevice != null) {
-                                break;
-                            }
-                        }
-
-                        if (newHidDevice == null) {
-                            throw new IOException("Timed out waiting for CH552 to reboot into HID Bootloader.");
-                        }
-
-                        try {
-                            Thread.sleep(300); // Allow USB stack and OS to settle before claiming interface
-                        } catch (InterruptedException ignored) {}
-
-                        UsbDevice finalDevice = newHidDevice;
-                        mainHandler.post(() -> flashDirect(finalDevice, hexContent, safeCallback));
-
-                    } catch (Exception e) {
-                        if (safeCallback != null) {
-                            safeCallback.onError(e);
-                        }
-                    }
-                });
-            });
-            return;
-        }
-
-        // Scenario 3: Neither device detected
-        if (safeCallback != null) {
-            safeCallback.onError(new IOException("CH552 device not found. Connect board via USB OTG adapter."));
-        }
-    }
-
-    private void flashDirect(UsbDevice device, String hexContent, FlasherCallback safeCallback) {
-        if (safeCallback != null) {
-            safeCallback.onStatus("Requesting USB HID device permission...");
-        }
-
-        requestPermission(device, granted -> {
-            if (!granted) {
-                if (safeCallback != null) {
-                    safeCallback.onError(new IOException("USB HID permission was denied by user."));
-                }
-                return;
-            }
-            flash(device, hexContent, safeCallback);
-        });
-    }
-
-    /**
-     * 1-Step Automatic Flashing from an Asset file (e.g. "firmware.hex"):
-     * Loads the file from assets/ and flashes it to the connected board automatically.
-     * All callbacks delivered on Android's Main (UI) thread.
-     */
-    public void flashAsset(String assetFileName, FlasherCallback callback) {
-        FlasherCallback safeCallback = wrapMainThread(callback);
-        try {
-            String hex = readHexFromAssets(assetFileName);
-            flashAuto(hex, safeCallback);
-        } catch (Exception e) {
-            if (safeCallback != null) {
-                safeCallback.onError(new IOException("Failed to load asset file '" + assetFileName + "': " + e.getMessage(), e));
-            }
-        }
-    }
-
-    /**
-     * Asynchronously flashes an Intel HEX string to the connected CH552 device.
+     * Asynchronously flashes a raw binary firmware image to the connected CH552 device.
      * All callbacks are safely delivered on Android's Main (UI) thread.
      */
-    public void flash(UsbDevice device, String hexText, FlasherCallback callback) {
+    public void flash(UsbDevice device, byte[] firmwareBin, FlasherCallback callback) {
         FlasherCallback safeCallback = wrapMainThread(callback);
         isFlashing = true;
         cancelPendingDisconnect();
         executor.execute(() -> {
-            UsbDeviceConnection connection = null;
-            UsbInterface usbInterface = null;
-
-            try {
-                if (safeCallback != null) safeCallback.onStatus("Opening USB device connection...");
-                connection = usbManager.openDevice(device);
-                if (connection == null) {
-                    throw new IOException("Failed to open USB device connection. Ensure permissions are granted.");
-                }
-
-                usbInterface = device.getInterface(0);
-                if (!connection.claimInterface(usbInterface, true)) {
-                    throw new IOException("Failed to claim USB HID interface 0.");
-                }
-
-                UsbEndpoint epOut = null;
-                UsbEndpoint epIn = null;
-
-                for (int i = 0; i < usbInterface.getEndpointCount(); i++) {
-                    UsbEndpoint ep = usbInterface.getEndpoint(i);
-                    if (ep.getDirection() == UsbConstants.USB_DIR_OUT) {
-                        epOut = ep;
-                    } else if (ep.getDirection() == UsbConstants.USB_DIR_IN) {
-                        epIn = ep;
-                    }
-                }
-
-                if (epOut == null || epIn == null) {
-                    throw new IOException("Required USB HID endpoints (IN/OUT) not found on device interface.");
-                }
+            safeCallback.onStatus("Opening USB device connection...");
+            try (HidSession session = openHidSession(device)) {
 
                 // 1. Handshake (CMD_HELLO)
-                if (safeCallback != null) safeCallback.onStatus("Connecting to bootloader (CMD_HELLO)...");
+                safeCallback.onStatus("Connecting to bootloader (CMD_HELLO)...");
                 byte seq = 0;
-                byte[] helloResp = transceive(connection, epOut, epIn, CMD_HELLO, seq++, 0, new byte[0]);
+                byte[] helloResp = session.transceive(CMD_HELLO, seq++, 0, new byte[0]);
                 int chipId = helloResp[4] & 0xFF;
                 int version = helloResp[5] & 0xFF;
                 int maxFlash = (helloResp[6] & 0xFF) | ((helloResp[7] & 0xFF) << 8);
 
-                if (safeCallback != null) {
-                    safeCallback.onStatus("Detected chip ID 0x" + Integer.toHexString(chipId) +
-                            " (v" + version + ".0, limit " + maxFlash + " bytes)");
-                }
+                safeCallback.onStatus("Detected chip ID 0x" + Integer.toHexString(chipId) +
+                        " (v" + version + ".0, limit " + maxFlash + " bytes)");
 
-                // 2. Parse Intel HEX
-                if (safeCallback != null) safeCallback.onStatus("Parsing Intel HEX firmware...");
-                IntelHexParser.ParsedHex parsed = IntelHexParser.parse(hexText, maxFlash);
-                byte[] binData = parsed.getData();
-                int totalBytes = parsed.getEndAddress();
-                int expectedCrc = parsed.getCrc16();
+                // 2. Validate binary firmware & compute CRC16
+                safeCallback.onStatus("Preparing binary firmware...");
+                byte[] binData = prepareFirmware(firmwareBin, maxFlash);
+                int totalBytes = binData.length;
+                int expectedCrc = crc16Ccitt(binData);
 
                 // 3. Unlock Flash engine (CMD_UNLOCK)
-                if (safeCallback != null) safeCallback.onStatus("Unlocking IAP Flash engine...");
+                safeCallback.onStatus("Unlocking IAP Flash engine...");
                 byte[] unlockToken = new byte[]{(byte) 0x5A, (byte) 0xC3, (byte) 0x3C, (byte) 0xA5};
-                byte[] unlockResp = transceive(connection, epOut, epIn, CMD_UNLOCK, seq++, 0, unlockToken);
+                byte[] unlockResp = session.transceive(CMD_UNLOCK, seq++, 0, unlockToken);
                 if (unlockResp[59] != 0) {
                     throw new IOException("Bootloader rejected IAP unlock key.");
                 }
 
                 // 4. Erase previous flash partition (CMD_ERASE)
-                if (safeCallback != null) safeCallback.onStatus("Erasing user Flash partition...");
+                safeCallback.onStatus("Erasing user Flash partition...");
                 try {
-                    byte[] eraseResp = transceive(connection, epOut, epIn, CMD_ERASE, seq++, 0, new byte[0]);
+                    byte[] eraseResp = session.transceive(CMD_ERASE, seq++, 0, new byte[0]);
                     int eraseStatus = eraseResp[59] & 0xFF;
                     if (eraseStatus != 0x00 && eraseStatus != 0xFF) {
-                        if (safeCallback != null) {
-                            safeCallback.onStatus("Flash erase status: 0x" + Integer.toHexString(eraseStatus) + ", proceeding with write...");
-                        }
+                        safeCallback.onStatus("Flash erase status: 0x" + Integer.toHexString(eraseStatus) + ", proceeding with write...");
                     }
                 } catch (Exception e) {
-                    if (safeCallback != null) {
-                        safeCallback.onStatus("Flash erase skipped (" + e.getMessage() + "), proceeding with write...");
-                    }
+                    safeCallback.onStatus("Flash erase skipped (" + e.getMessage() + "), proceeding with write...");
                 }
 
                 // 5. Flash blocks (CMD_WRITE_BLOCK)
-                if (safeCallback != null) safeCallback.onStatus("Writing firmware (" + totalBytes + " bytes)...");
+                safeCallback.onStatus("Writing firmware (" + totalBytes + " bytes)...");
                 int offset = 0;
                 while (offset < totalBytes) {
                     int remaining = totalBytes - offset;
@@ -774,7 +588,7 @@ public class Ch55xHidFlasher {
                     byte[] chunk = new byte[chunkSize];
                     System.arraycopy(binData, offset, chunk, 0, chunkSize);
 
-                    byte[] writeResp = transceive(connection, epOut, epIn, CMD_WRITE_BLOCK, seq++, offset, chunk);
+                    byte[] writeResp = session.transceive(CMD_WRITE_BLOCK, seq++, offset, chunk);
                     int status = writeResp[59];
                     if (status != 0) {
                         throw new IOException("Flash write failed at offset 0x" + Integer.toHexString(offset) +
@@ -783,157 +597,145 @@ public class Ch55xHidFlasher {
 
                     offset += chunkSize;
                     int percent = (int) (((double) offset / totalBytes) * 100);
-                    if (safeCallback != null) safeCallback.onProgress(percent, offset, totalBytes);
+                    safeCallback.onProgress(percent, offset, totalBytes);
                 }
 
-                // 5. Verify CRC (CMD_VERIFY_CRC)
-                if (safeCallback != null) safeCallback.onStatus("Verifying written firmware integrity (CRC16)...");
+                // 6. Verify CRC (CMD_VERIFY_CRC)
+                safeCallback.onStatus("Verifying written firmware integrity (CRC16)...");
                 byte[] crcPayload = new byte[]{(byte) (expectedCrc & 0xFF), (byte) ((expectedCrc >> 8) & 0xFF)};
-                byte[] verifyResp = transceive(connection, epOut, epIn, CMD_VERIFY_CRC, seq++, totalBytes, crcPayload);
+                byte[] verifyResp = session.transceive(CMD_VERIFY_CRC, seq++, totalBytes, crcPayload);
                 if (verifyResp[59] != 0) {
                     int chipCrc = (verifyResp[4] & 0xFF) | ((verifyResp[5] & 0xFF) << 8);
                     throw new IOException("CRC check failed! Chip: 0x" + Integer.toHexString(chipCrc) +
                             ", Expected: 0x" + Integer.toHexString(expectedCrc));
                 }
 
-                // 6. Reboot device (CMD_REBOOT)
-                if (safeCallback != null) safeCallback.onStatus("Rebooting device into user application...");
+                // 7. Reboot device (CMD_REBOOT)
+                safeCallback.onStatus("Rebooting device into user application...");
                 try {
-                    transceive(connection, epOut, epIn, CMD_REBOOT, seq++, 0, new byte[0], 300);
+                    session.transceive(CMD_REBOOT, seq++, 0, new byte[0], 300);
                 } catch (Exception ignored) {
                     // Detaches immediately on reboot
                 }
 
-                if (safeCallback != null) {
-                    safeCallback.onStatus("Done! Microcontroller successfully programmed.");
-                    safeCallback.onSuccess();
-                }
-
+                safeCallback.onStatus("Done! Microcontroller successfully programmed.");
+                safeCallback.onSuccess();
             } catch (Exception e) {
-                if (safeCallback != null) safeCallback.onError(e);
+                safeCallback.onError(e);
             } finally {
                 readyHidDevice = null;
                 isFlashing = false;
-                if (usbInterface != null && connection != null) {
-                    connection.releaseInterface(usbInterface);
-                }
-                if (connection != null) {
-                    connection.close();
-                }
             }
         });
     }
 
-    /**
-     * Explicitly erases the user flash partition (up to totalBytes, or entire partition if 0).
-     * Protected from erasing the bootloader.
-     */
-    public void eraseUserPartition(UsbDevice device, int totalBytes, FlasherCallback callback) {
-        FlasherCallback safeCallback = wrapMainThread(callback);
-        executor.execute(() -> {
-            UsbDeviceConnection connection = null;
-            UsbInterface usbInterface = null;
-            try {
-                if (safeCallback != null) safeCallback.onStatus("Opening USB device connection...");
-                connection = usbManager.openDevice(device);
-                if (connection == null) {
-                    throw new IOException("Failed to open USB device connection. Ensure permissions are granted.");
-                }
+    static byte[] prepareFirmware(byte[] rawBin, int maxFlash) throws IOException {
+        if (rawBin == null || rawBin.length == 0) {
+            throw new IOException("Firmware binary is empty.");
+        }
+        byte[] aligned = rawBin;
+        if (rawBin.length % 2 != 0) {
+            aligned = Arrays.copyOf(rawBin, rawBin.length + 1);
+            aligned[aligned.length - 1] = (byte) 0xFF;
+        }
+        if (aligned.length > maxFlash) {
+            throw new IllegalArgumentException("Firmware size (" + aligned.length +
+                    " bytes) exceeds user flash limit (" + maxFlash + " bytes).");
+        }
+        return aligned;
+    }
 
-                usbInterface = device.getInterface(0);
-                if (!connection.claimInterface(usbInterface, true)) {
-                    throw new IOException("Failed to claim USB HID interface 0.");
-                }
+    static int crc16Ccitt(byte[] data) {
+        int crc = 0xFFFF;
+        for (byte bVal : data) {
+            crc ^= ((bVal & 0xFF) << 8);
+            for (int b = 0; b < 8; b++) {
+                crc = ((crc & 0x8000) != 0) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+            }
+        }
+        return crc;
+    }
 
-                UsbEndpoint epOut = null;
-                UsbEndpoint epIn = null;
-                for (int i = 0; i < usbInterface.getEndpointCount(); i++) {
-                    UsbEndpoint ep = usbInterface.getEndpoint(i);
-                    if (ep.getDirection() == UsbConstants.USB_DIR_OUT) {
-                        epOut = ep;
-                    } else if (ep.getDirection() == UsbConstants.USB_DIR_IN) {
-                        epIn = ep;
-                    }
-                }
-                if (epOut == null || epIn == null) {
-                    throw new IOException("Required USB HID endpoints (IN/OUT) not found.");
-                }
-
-                byte seq = 0;
-                transceive(connection, epOut, epIn, CMD_HELLO, seq++, 0, new byte[0]);
-
-                byte[] unlockToken = new byte[]{(byte) 0x5A, (byte) 0xC3, (byte) 0x3C, (byte) 0xA5};
-                byte[] unlockResp = transceive(connection, epOut, epIn, CMD_UNLOCK, seq++, 0, unlockToken);
-                if (unlockResp[59] != 0) {
-                    throw new IOException("Bootloader rejected IAP unlock key.");
-                }
-
-                if (safeCallback != null) safeCallback.onStatus("Erasing user Flash partition...");
-                byte[] eraseResp = transceive(connection, epOut, epIn, CMD_ERASE, seq++, totalBytes, new byte[0]);
-                int eraseStatus = eraseResp[59] & 0xFF;
-                if (eraseStatus != 0x00) {
-                    throw new IOException("Flash erase failed with status 0x" + Integer.toHexString(eraseStatus));
-                }
-
-                if (safeCallback != null) {
-                    safeCallback.onStatus("User flash partition successfully erased.");
-                    safeCallback.onSuccess();
-                }
-            } catch (Exception e) {
-                if (safeCallback != null) safeCallback.onError(e);
-            } finally {
-                if (usbInterface != null && connection != null) {
-                    connection.releaseInterface(usbInterface);
-                }
-                if (connection != null) {
-                    connection.close();
+    private HidSession openHidSession(UsbDevice device) throws IOException {
+        UsbDeviceConnection connection = usbManager.openDevice(device);
+        if (connection == null) {
+            throw new IOException("Failed to open USB HID device connection. Ensure permissions are granted.");
+        }
+        UsbInterface usbInterface = null;
+        try {
+            usbInterface = device.getInterface(0);
+            if (!connection.claimInterface(usbInterface, true)) {
+                usbInterface = null;
+                throw new IOException("Failed to claim USB HID interface 0.");
+            }
+            UsbEndpoint epOut = null;
+            UsbEndpoint epIn = null;
+            for (int i = 0; i < usbInterface.getEndpointCount(); i++) {
+                UsbEndpoint ep = usbInterface.getEndpoint(i);
+                if (ep.getDirection() == UsbConstants.USB_DIR_OUT) {
+                    epOut = ep;
+                } else if (ep.getDirection() == UsbConstants.USB_DIR_IN) {
+                    epIn = ep;
                 }
             }
-        });
+            if (epOut == null || epIn == null) {
+                throw new IOException("Required USB HID endpoints (IN/OUT) not found on device interface.");
+            }
+            return new HidSession(connection, usbInterface, epOut, epIn);
+        } catch (Exception e) {
+            if (usbInterface != null) {
+                connection.releaseInterface(usbInterface);
+            }
+            connection.close();
+            throw (e instanceof IOException) ? (IOException) e : new IOException(e);
+        }
     }
 
-    private byte[] transceive(
-            UsbDeviceConnection connection,
-            UsbEndpoint epOut,
-            UsbEndpoint epIn,
-            byte cmd,
-            byte seq,
-            int addr,
-            byte[] payload
-    ) throws IOException {
-        return transceive(connection, epOut, epIn, cmd, seq, addr, payload, USB_TIMEOUT_MS);
-    }
+    private static final class HidSession implements AutoCloseable {
+        private final UsbDeviceConnection connection;
+        private final UsbInterface usbInterface;
+        private final UsbEndpoint epOut;
+        private final UsbEndpoint epIn;
 
-    private byte[] transceive(
-            UsbDeviceConnection connection,
-            UsbEndpoint epOut,
-            UsbEndpoint epIn,
-            byte cmd,
-            byte seq,
-            int addr,
-            byte[] payload,
-            int timeoutMs
-    ) throws IOException {
-        byte[] txPacket = new byte[64];
-        txPacket[0] = cmd;
-        txPacket[1] = seq;
-        txPacket[2] = (byte) (addr & 0xFF);
-        txPacket[3] = (byte) ((addr >> 8) & 0xFF);
-        txPacket[4] = (byte) payload.length;
-
-        System.arraycopy(payload, 0, txPacket, 5, payload.length);
-
-        int sent = connection.bulkTransfer(epOut, txPacket, 64, timeoutMs);
-        if (sent < 64) {
-            throw new IOException("USB write error: sent " + sent + "/64 bytes for command 0x" + Integer.toHexString(cmd));
+        HidSession(UsbDeviceConnection connection, UsbInterface usbInterface, UsbEndpoint epOut, UsbEndpoint epIn) {
+            this.connection = connection;
+            this.usbInterface = usbInterface;
+            this.epOut = epOut;
+            this.epIn = epIn;
         }
 
-        byte[] rxPacket = new byte[64];
-        int received = connection.bulkTransfer(epIn, rxPacket, 64, timeoutMs);
-        if (received < 64) {
-            throw new IOException("USB read error: received " + received + "/64 bytes for command 0x" + Integer.toHexString(cmd));
+        byte[] transceive(byte cmd, byte seq, int addr, byte[] payload) throws IOException {
+            return transceive(cmd, seq, addr, payload, USB_TIMEOUT_MS);
         }
 
-        return rxPacket;
+        byte[] transceive(byte cmd, byte seq, int addr, byte[] payload, int timeoutMs) throws IOException {
+            byte[] txPacket = new byte[64];
+            txPacket[0] = cmd;
+            txPacket[1] = seq;
+            txPacket[2] = (byte) (addr & 0xFF);
+            txPacket[3] = (byte) ((addr >> 8) & 0xFF);
+            txPacket[4] = (byte) payload.length;
+
+            System.arraycopy(payload, 0, txPacket, 5, payload.length);
+
+            int sent = connection.bulkTransfer(epOut, txPacket, 64, timeoutMs);
+            if (sent < 64) {
+                throw new IOException("USB write error: sent " + sent + "/64 bytes for command 0x" + Integer.toHexString(cmd));
+            }
+
+            byte[] rxPacket = new byte[64];
+            int received = connection.bulkTransfer(epIn, rxPacket, 64, timeoutMs);
+            if (received < 64) {
+                throw new IOException("USB read error: received " + received + "/64 bytes for command 0x" + Integer.toHexString(cmd));
+            }
+
+            return rxPacket;
+        }
+
+        @Override
+        public void close() {
+            connection.releaseInterface(usbInterface);
+            connection.close();
+        }
     }
 }

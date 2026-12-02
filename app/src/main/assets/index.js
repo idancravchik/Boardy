@@ -17,7 +17,6 @@ const ws = Blockly.inject(blocklyDiv, {
             colour: '#ccc',
             snap: true
           },
-    trashcan: true,
     move: {
       scrollbars: {
         horizontal: true,

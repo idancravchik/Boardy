@@ -56,7 +56,7 @@ public class UploaderActivity extends AppCompatActivity {
         UPLOAD_FINISHED
     }
     private String cCode; // הקוד מהגנרטור בC שמקבלים באינטנט
-    private String hexCode; // הקוד אחרי הקומפילציה
+    private byte[] firmwareBin; // הקוד הבינארי אחרי הקומפילציה
     private String projectName; // שם הפרויקט שמקבלים באינטנט
     private UsbDevice device;
     private String testing = "";
@@ -159,7 +159,7 @@ public class UploaderActivity extends AppCompatActivity {
     }
 
     private void flashBoard() {
-        flasher.flash(device, hexCode, new FlasherCallback() {
+        flasher.flash(device, firmwareBin, new FlasherCallback() {
             @Override
             public void onProgress(int percent, int currentBytes, int totalBytes) {
 
@@ -192,7 +192,7 @@ public class UploaderActivity extends AppCompatActivity {
     private void compileCode() {
         Log.d("UPLOADER", cCode);
         RequestBody body = RequestBody.create(cCode, mediaType); //יוצר בקשה בפורמט הנכון מהקוד C
-        Request request = new Request.Builder().url("https://ccompilerv1.shirbut-design.com/compile?format=hex").post(body).build(); //בונה את הבקשה
+        Request request = new Request.Builder().url("https://ccompilerv1.shirbut-design.com/compile?format=bin").post(body).build(); //בונה את הבקשה
 
         client.newCall(request).enqueue(new Callback() {
             @Override
@@ -202,9 +202,9 @@ public class UploaderActivity extends AppCompatActivity {
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
-                if (response.isSuccessful()) {
-                    Log.e("Uploader", "request error: " + response.body());
-                    hexCode = response.body().string();
+                if (response.isSuccessful() && response.body() != null) {
+                    firmwareBin = response.body().bytes();
+                    Log.d("UPLOADER", "Compiled binary size: " + firmwareBin.length + " bytes");
                     runOnUiThread(() -> {
                         updateProcess(UploaderState.UPLOAD_READY);
                     });
@@ -212,7 +212,9 @@ public class UploaderActivity extends AppCompatActivity {
 
                 } else {
                     Log.e("Uploader", "request error: " + response.code());
-                    Log.e("Uploader", "request error: " + response.body().string());
+                    if (response.body() != null) {
+                        Log.e("Uploader", "request error: " + response.body().string());
+                    }
                 }
             }
         });
@@ -223,7 +225,7 @@ public class UploaderActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         if (flasher != null) {
-            flasher.stopWatchingBoard();
+            flasher.release();
         }
     }
 

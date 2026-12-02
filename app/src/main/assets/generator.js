@@ -157,9 +157,14 @@ cGenerator.forBlock['while_loop'] = function (block) {
 }
 
 cGenerator.forBlock['print'] = function (block) {
-  const text = cGenerator.valueToCode(block, 'PRINT', Order.ATOMIC) || '';
+  const text = cGenerator.valueToCode(block, 'PRINT', Order.ATOMIC) || "";
 
   return `USBSerial_println(${text});`;
+}
+
+cGenerator.forBlock['led_on'] = function (block) {
+    const color = cGenerator.valueToCode(block, 'COLOR', Order.ATOMIC) || '';
+    return '';
 }
 
 

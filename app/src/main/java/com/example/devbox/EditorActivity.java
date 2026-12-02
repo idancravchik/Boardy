@@ -33,6 +33,8 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import org.json.JSONException;
+
 import java.sql.Ref;
 
 public class EditorActivity extends AppCompatActivity {
@@ -132,7 +134,12 @@ public class EditorActivity extends AppCompatActivity {
                 //מעביר לתהליך של ההעלאה עם כל המידע שצריך
                 String projectName = currentProject != null ? currentProject.getTitle() : "";
                 webView.evaluateJavascript("cGenerator.workspaceToCode(ws);", value -> {
-                    cCode = value;
+                    try {
+                        Object parsed = new org.json.JSONTokener(value).nextValue(); // זו פעולה שמסדרת את הפלט מהJS להיות עם ירידות שורה אמיתיות ולא בתוך מרכאות
+                        cCode = (parsed instanceof String) ? (String) parsed : "";
+                    } catch (JSONException e) {
+                        cCode = "";
+                    }
                     Log.d("EDITOR", cCode != null ? cCode : "");
                     Intent intent = new Intent(EditorActivity.this, UploaderActivity.class);
                     intent.putExtra("projectName", projectName);
