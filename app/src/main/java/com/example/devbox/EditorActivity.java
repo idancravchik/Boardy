@@ -134,9 +134,9 @@ public class EditorActivity extends AppCompatActivity {
                 //מעביר לתהליך של ההעלאה עם כל המידע שצריך
                 String projectName = currentProject != null ? currentProject.getTitle() : "";
                 webView.evaluateJavascript("cGenerator.workspaceToCode(ws);", value -> {
+                    Log.d("EDITOR_RAW", String.valueOf(value));
                     try {
-                        Object parsed = new org.json.JSONTokener(value).nextValue(); // זו פעולה שמסדרת את הפלט מהJS להיות עם ירידות שורה אמיתיות ולא בתוך מרכאות
-                        cCode = (parsed instanceof String) ? (String) parsed : "";
+                        cCode = (value != null && !value.equals("null")) ? new org.json.JSONTokener(value).nextValue().toString() : "";
                     } catch (JSONException e) {
                         cCode = "";
                     }

@@ -163,8 +163,25 @@ cGenerator.forBlock['print'] = function (block) {
 }
 
 cGenerator.forBlock['led_on'] = function (block) {
-    const color = cGenerator.valueToCode(block, 'COLOR', Order.ATOMIC) || '';
-    return '';
+    const color = block.getFieldValue('COLOR');
+
+    cGenerator.definitions_['red_pin'] = '#define red_pin 17'; // פין שני בפורט ראשון
+    cGenerator.definitions_['green_pin'] = '#define green_pin 15'; // פין שני בפורט ראשון
+    cGenerator.setups_['red_pinmode'] = 'pinMode(red_pin, OUTPUT);';
+    cGenerator.setups_['green_pinmode'] = 'pinMode(green_pin, OUTPUT);';
+    cGenerator.setups_['red_setlow'] = 'digitalWrite(red_pin, LOW);';
+    cGenerator.setups_['green_setlow'] = 'digitalWrite(green_pin, LOW);';
+
+    if (color == 'RED') {
+        return 'digitalWrite(red_pin, HIGH);'
+    } else {
+        return 'digitalWrite(green_pin, HIGH);'
+    }
+}
+
+cGenerator.forBlock['led_off'] = function (block) {
+        return 'digitalWrite(red_pin, LOW);\ndigitalWrite(green_pin, LOW);'
+
 }
 
 
