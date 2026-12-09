@@ -8,6 +8,8 @@ const ws = Blockly.inject(blocklyDiv, {
     toolbox,
     rtl: true,
     renderer: 'zelos',
+//    horizontalLayout: true,
+//    toolboxPosition: 'end',
     horizontalLayout: true,
     toolboxPosition: 'end',
     trashcan: true,
@@ -27,4 +29,8 @@ const ws = Blockly.inject(blocklyDiv, {
     }
  });
 
+ //-----הגדרות קוסמטיות-------
+ 
+
 window.addEventListener('resize', () => Blockly.svgResize(ws));
+
