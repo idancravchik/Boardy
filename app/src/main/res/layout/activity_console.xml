@@ -65,7 +65,8 @@
                 android:layout_height="wrap_content"
                 android:layoutDirection="rtl"
                 android:textAlignment="viewStart"
-                tools:text="בדיקה123"/>
+                tools:text="בדיקה123"
+                android:textSize="20sp"/>
         </ScrollView>
     </com.google.android.material.card.MaterialCardView>
 

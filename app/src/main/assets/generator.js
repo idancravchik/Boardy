@@ -161,6 +161,13 @@ cGenerator.forBlock['print'] = function (block) {
 
   return `USBSerial_println(${text});`;
 }
+cGenerator.forBlock['available'] = function (block) {
+  return `USBSerial_available()`;
+}
+cGenerator.forBlock['read'] = function (block) {
+  cGenerator.definitions_['read'] = '';
+  return `USBSerial_readline()`;
+}
 
 cGenerator.forBlock['led_on'] = function (block) {
     const color = block.getFieldValue('COLOR');
