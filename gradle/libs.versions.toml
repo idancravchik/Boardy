@@ -14,7 +14,7 @@ credentialsPlayServicesAuth = "1.6.0"
 googleid = "1.2.1"
 firebaseFirestore = "27.2.0"
 okhttp = "5.5.1"
-usbSerialForAndroid = "3.8.0"
+usbSerialForAndroid = "3.12.0"
 vectordrawableSeekable = "1.0.0"
 
 [libraries]
