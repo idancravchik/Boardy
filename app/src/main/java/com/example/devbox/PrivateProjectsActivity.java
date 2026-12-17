@@ -2,28 +2,24 @@ package com.example.devbox;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.devbox.db.Project;
-import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 
@@ -34,6 +30,7 @@ public class PrivateProjectsActivity extends AppCompatActivity {
     private RecyclerView rvProjects;
     private ProjectsAdapter adapter;
     private ImageView btnBack;
+    private TextInputEditText etSearch;
     private ArrayList<Project> projects = new ArrayList<Project>();
 
 
@@ -45,6 +42,7 @@ public class PrivateProjectsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_private_projects);
         rvProjects = findViewById(R.id.rvProjects);
         btnBack = findViewById(R.id.btnBack);
+        etSearch = findViewById(R.id.etSearchbox);
         rvProjects.setLayoutManager(new LinearLayoutManager(this));
         mauth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -55,14 +53,54 @@ public class PrivateProjectsActivity extends AppCompatActivity {
         rvProjects.setAdapter(adapter);
         Log.d("IMPORTANT", "before update list");
         db.collection("projects").whereEqualTo("userId", mauth.getCurrentUser().getUid()).get().addOnSuccessListener(queryDocumentSnapshots -> {
+            projects.clear();
             projects.addAll(queryDocumentSnapshots.toObjects(Project.class));
             adapter.updateList(projects);
+
+
+            //חיפוש בזמן הטעינה שיעבוד
+            String currentQuery = etSearch.getText() != null ? etSearch.getText().toString() : "";
+            filterProjects(currentQuery);
         });
 
         btnBack.setOnClickListener(v -> startActivity(new Intent(PrivateProjectsActivity.this, MainActivity.class)));
 
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                filterProjects(charSequence.toString());
+            }
+        });
 
 
+
+    }
+
+    private void filterProjects(String currentQuery) {
+        String newQuery = currentQuery.trim();
+        ArrayList<Project> filteredList = new ArrayList<>();
+
+        if (newQuery.isEmpty()) {
+            filteredList.addAll(projects);
+        } else {
+            for (Project project : projects) {
+                String title = project.getTitle();
+                if (title != null && title.contains(newQuery)) {
+                    filteredList.add(project);
+                }
+            }
+        }
+        adapter.updateList(filteredList);
     }
 
     private class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.ProjectViewHolder> {

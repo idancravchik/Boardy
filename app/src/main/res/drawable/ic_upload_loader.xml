@@ -30,7 +30,7 @@
                 android:pathData="M45,45m-43.5,0a43.5,43.5 0,1 1,87 0a43.5,43.5 0,1 1,-87 0"
                 android:strokeColor="@color/white_1000"
                 android:strokeWidth="4"
-                android:strokeLineCap="round"
+                android:strokeLineCap="square"
                 android:trimPathEnd="1"
                 />
         </group>
