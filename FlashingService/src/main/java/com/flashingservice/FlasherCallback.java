@@ -1,7 +1,7 @@
 package com.flashingservice;
 
 /**
- * Callback listener for CH552 HID flashing progress and lifecycle events.
+ * Callback listener for CH552 USB CDC flashing progress and lifecycle events.
  */
 public interface FlasherCallback {
     /**

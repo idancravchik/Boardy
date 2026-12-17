@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.drawable.Animatable;
 import android.hardware.usb.UsbDevice;
 import android.media.MediaPlayer;
-import android.net.http.Proxy;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -15,11 +14,10 @@ import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.vectordrawable.graphics.drawable.SeekableAnimatedVectorDrawable;
 
 import com.example.devbox.ui.DepthButton;
 import com.example.devbox.ui.UploadHoldButton;
-import com.flashingservice.Ch55xHidFlasher;
+import com.flashingservice.Ch55xCdcFlasher;
 import com.flashingservice.FlasherCallback;
 
 import java.io.IOException;
@@ -46,7 +44,7 @@ public class UploaderActivity extends AppCompatActivity {
     private TextView tvUploadCompleted;
     private ViewFlipper vfUploader;
     //-------------------שירותים----------------------------
-    private Ch55xHidFlasher flasher;
+    private Ch55xCdcFlasher flasher;
     private MediaPlayer mp;
     private final OkHttpClient client = new OkHttpClient(); //קליינט שליחת בקשות HTTP
     MediaType mediaType = MediaType.get("text/plain; charset=utf-8"); //קבוע סוג הקלט לבקשת HTTP
@@ -83,7 +81,7 @@ public class UploaderActivity extends AppCompatActivity {
         btnUpload = findViewById(R.id.btUpload);
         loaderAvd = findViewById(R.id.imgloader);
 
-        flasher = new Ch55xHidFlasher(this);
+        flasher = new Ch55xCdcFlasher(this);
         mp = MediaPlayer.create(this, R.raw.se_upload_success);
 
         //----------------קוד תהליך----------------
@@ -93,10 +91,10 @@ public class UploaderActivity extends AppCompatActivity {
 
         //----------------ליסנרים------------------
         //קולבק של המתנה לחיבור הלוח ומעבר לקומפילציה בסוף!
-        flasher.startWatchingBoard(new Ch55xHidFlasher.BoardConnectionListener() {
+        flasher.startWatchingBoard(new Ch55xCdcFlasher.BoardConnectionListener() {
             @Override
-            public void onBoardReady(UsbDevice hidDevice) {
-                device = hidDevice; //שומר את ההלוח שמחובר
+            public void onBoardReady(UsbDevice cdcDevice) {
+                device = cdcDevice; //שומר את ההלוח שמחובר
                 mp.start();
                 tvLoaderText.setText("מכין קובץ להעלאה...");
                 tvUploadCompleted.setVisibility(View.VISIBLE); //מראה את הטקסט של החיבור הושלם

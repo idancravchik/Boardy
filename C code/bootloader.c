@@ -1,12 +1,12 @@
 #include "ch552.h"
 #include "ch552_usb.h"
 #include "iap_flash.h"
-#include "usb_hid.h"
+#include "usb_cdc.h"
 
 // Include module implementations for single translation unit compilation
 // This maximizes SDCC register overlay optimization and prevents duplicate SFR symbols
 #include "iap_flash.c"
-#include "usb_hid.c"
+#include "usb_cdc.c"
 
 #define CMD_HELLO        0x01
 #define CMD_UNLOCK       0x02
@@ -48,6 +48,14 @@ static void JumpToApp(void) {
 
 static void ProcessPacket(void) {
     uint8_t *rx = USB_GetRxBuffer();
+    uint8_t rx_len = USB_GetRxLen();
+
+    // Ignore redundant 0xFE reset byte or stray noise shorter than 5-byte command header
+    if ((rx_len == 1 && rx[0] == 0xFE) || rx_len < 5) {
+        USB_ReleaseRx();
+        return;
+    }
+
     uint8_t cmd = rx[0];
     uint8_t seq = rx[1];
     uint16_t addr = rx[2] | ((uint16_t)rx[3] << 8);
@@ -63,7 +71,7 @@ static void ProcessPacket(void) {
     switch (cmd) {
         case CMD_HELLO:
             reply_buf[4] = 0x52; // Chip ID: CH552
-            reply_buf[5] = 0x02; // Bootloader v2.0 (with partition erase & re-flash support)
+            reply_buf[5] = 0x03; // Bootloader v3.0 (CDC unified)
             reply_buf[6] = (uint8_t)(USER_FLASH_END & 0xFF);
             reply_buf[7] = (uint8_t)((USER_FLASH_END >> 8) & 0xFF); // 11 KB usable
             reply_buf[59] = STATUS_OK;
@@ -171,8 +179,14 @@ static void ProcessPacket(void) {
 
         case CMD_REBOOT:
             reply_buf[59] = STATUS_OK;
-            USB_SendReport(reply_buf, 64);
-            DelayMs(50);
+            USB_SendPacket(reply_buf, 64);
+            {
+                uint16_t tx_wait = 50000U;
+                while (USB_IsTxBusy() && tx_wait--) {
+                    USB_Process();
+                }
+            }
+            DelayMs(30);
             JumpToApp();
             return;
 
@@ -181,7 +195,7 @@ static void ProcessPacket(void) {
             break;
     }
 
-    USB_SendReport(reply_buf, 64);
+    USB_SendPacket(reply_buf, 64);
     USB_ReleaseRx();
 }
 
@@ -203,7 +217,7 @@ void main(void) {
     uint16_t first_word = IAP_ReadWord(0x0000);
     uint8_t is_blank = (first_word == 0xFFFF);
 
-    // Initialize USB HID
+    // Initialize USB CDC
     USB_Init();
 
     // If button is held or chip has no sketch, stay in bootloader permanently
