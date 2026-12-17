@@ -12,7 +12,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -23,7 +24,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 
-public class PrivateProjectsActivity extends AppCompatActivity {
+public class PrivateProjectsFragment extends Fragment {
 
     private FirebaseFirestore db;
     private FirebaseAuth mauth;
@@ -31,59 +32,67 @@ public class PrivateProjectsActivity extends AppCompatActivity {
     private ProjectsAdapter adapter;
     private ImageView btnBack;
     private TextInputEditText etSearch;
-    private ArrayList<Project> projects = new ArrayList<Project>();
+    private ArrayList<Project> projects = new ArrayList<>();
 
+    public PrivateProjectsFragment() {
+    }
 
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_private_projects, container, false);
+    }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-        setContentView(R.layout.activity_private_projects);
-        rvProjects = findViewById(R.id.rvProjects);
-        btnBack = findViewById(R.id.btnBack);
-        etSearch = findViewById(R.id.etSearchbox);
-        rvProjects.setLayoutManager(new LinearLayoutManager(this));
+        rvProjects = view.findViewById(R.id.rvProjects);
+        btnBack = view.findViewById(R.id.btnBack);
+        etSearch = view.findViewById(R.id.etSearchbox);
+
+        rvProjects.setLayoutManager(new LinearLayoutManager(requireContext()));
+
         mauth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-
-        //ייבוא הפרויקטים של המשתמש לרשימה והצגה שלה
+        // ייבוא הפרויקטים של המשתמש לרשימה והצגה שלה
         adapter = new ProjectsAdapter(projects);
         rvProjects.setAdapter(adapter);
         Log.d("IMPORTANT", "before update list");
-        db.collection("projects").whereEqualTo("userId", mauth.getCurrentUser().getUid()).get().addOnSuccessListener(queryDocumentSnapshots -> {
-            projects.clear();
-            projects.addAll(queryDocumentSnapshots.toObjects(Project.class));
-            adapter.updateList(projects);
 
+        if (mauth.getCurrentUser() != null) {
+            db.collection("projects")
+                    .whereEqualTo("userId", mauth.getCurrentUser().getUid())
+                    .get()
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
+                        if (!isAdded()) return;
 
-            //חיפוש בזמן הטעינה שיעבוד
-            String currentQuery = etSearch.getText() != null ? etSearch.getText().toString() : "";
-            filterProjects(currentQuery);
-        });
+                        projects.clear();
+                        projects.addAll(queryDocumentSnapshots.toObjects(Project.class));
+                        adapter.updateList(projects);
 
-        btnBack.setOnClickListener(v -> startActivity(new Intent(PrivateProjectsActivity.this, MainActivity.class)));
+                        // חיפוש בזמן הטעינה שיעבוד
+                        String currentQuery = etSearch.getText() != null ? etSearch.getText().toString() : "";
+                        filterProjects(currentQuery);
+                    });
+        }
+
+        // החזרת כפתור החזרה עם requireContext()
+        btnBack.setOnClickListener(v -> startActivity(new Intent(requireContext(), MainActivity.class)));
 
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
+            public void afterTextChanged(Editable editable) {}
 
             @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {}
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 filterProjects(charSequence.toString());
             }
         });
-
-
-
     }
 
     private void filterProjects(String currentQuery) {
@@ -123,29 +132,21 @@ public class PrivateProjectsActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
             Project project = projectsList.get(position);
 
-            // שם ותיאור הפרויקט
             holder.tvProjectName.setText(project.getTitle());
             holder.tvProjectDescription.setText(project.getDescription());
 
-            // צ'יפ ציבורי / פרטי
             if (project.isPublic()) {
                 holder.imgtypeChip.setImageResource(R.drawable.elm_public_chip);
             } else {
                 holder.imgtypeChip.setImageResource(R.drawable.elm_private_chip);
             }
 
-            // הגדרת תמונות החיישנים לפי פורט 1 ופורט 2
             setSensorImage(holder.imgSensor1, project.getPort1Sensor(), 1);
             setSensorImage(holder.imgSensor2, project.getPort2Sensor(), 2);
 
-            // ==========================================================
-            // כאן מתבצעת הפעולה כשלוחצים על כרטיס פרויקט
-            // ==========================================================
             holder.itemView.setOnClickListener(v -> {
                 String clickedProjectId = project.getId();
-                // יש לך כאן גישה ישירה ל-PrivateProjectsActivity.this ולפונקציות של ה-Activity
-                // TODO: הוסף כאן את הפעולה שלך עם clickedProjectId
-                Intent intent = new Intent(PrivateProjectsActivity.this, EditorActivity.class);
+                Intent intent = new Intent(requireContext(), EditorActivity.class);
                 intent.putExtra("projectId", clickedProjectId);
                 startActivity(intent);
             });
@@ -156,13 +157,11 @@ public class PrivateProjectsActivity extends AppCompatActivity {
             return projectsList != null ? projectsList.size() : 0;
         }
 
-        // פונקציית עזר לעדכון הרשימה (לחיפוש, סינון, הוספה או מחיקה)
         public void updateList(ArrayList<Project> newProjectsList) {
             this.projectsList = newProjectsList;
             notifyDataSetChanged();
         }
 
-        // פונקציית עזר להתאמת תמונת החיישן או הסתרתה אם הערך null
         private void setSensorImage(ImageView imageView, String sensor, int port) {
             if (sensor == null || sensor.trim().isEmpty()) {
                 imageView.setVisibility(View.GONE);
