@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:background="@drawable/bg_card"
+    android:layoutDirection="rtl"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/tvProjectName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/google_sans"
+        android:textAlignment="textStart"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="הפרויקט הראשון שלי" />
+
+    <TextView
+        android:id="@+id/tvProjectDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="4"
+        android:textAlignment="textStart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvProjectName"
+        tools:text="היה היה פעם לורם איפסום דולור סיט אמט, שהחליט שנמאס לו להיות סתם ממלא מקום באתרי אינטרנט. הוא קם בבוקר, שתה כוס קונסקטורר אדיפיסינג אלית, ויצא לטיול אלמנקום ניסי נון ניבאה הגדול. בדרך הוא פגש את קוואזי במר, מודוף זקן וחביב שמכר בלאסטיק מונופץ קליר בחצי מחיר." />
+
+    <!-- עיגול אווטאר עם האות הראשונה של היוצר -->
+    <TextView
+        android:id="@+id/tvAvatarInitial"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:fontFamily="@font/google_sans"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvProjectDescription"
+        tools:backgroundTint="#1976D2"
+        tools:text="ע" />
+
+    <!-- שם היוצר -->
+    <TextView
+        android:id="@+id/tvCreatorName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/google_sans"
+        android:maxLines="1"
+        android:textAlignment="textStart"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/tvCreatorSchool"
+        app:layout_constraintEnd_toStartOf="@id/imgSensor2"
+        app:layout_constraintStart_toEndOf="@id/tvAvatarInitial"
+        app:layout_constraintTop_toTopOf="@id/tvAvatarInitial"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="ישראל ישראלי" />
+
+    <!-- בית הספר של היוצר -->
+    <TextView
+        android:id="@+id/tvCreatorSchool"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAlignment="textStart"
+        android:textColor="#666666"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvAvatarInitial"
+        app:layout_constraintEnd_toStartOf="@id/imgSensor2"
+        app:layout_constraintStart_toEndOf="@id/tvAvatarInitial"
+        app:layout_constraintTop_toBottomOf="@id/tvCreatorName"
+        tools:text="תיכון דוגמה" />
+
+    <ImageView
+        android:id="@+id/imgSensor1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/img_temphum_1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgSensor2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:src="@drawable/img_led_2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/imgSensor1" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

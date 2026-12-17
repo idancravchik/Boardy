@@ -29,7 +29,7 @@ public class PrivateProjectsFragment extends Fragment {
     private FirebaseFirestore db;
     private FirebaseAuth mauth;
     private RecyclerView rvProjects;
-    private ProjectsAdapter adapter;
+    private PrivateProjectsAdapter adapter;
     private ImageView btnBack;
     private TextInputEditText etSearch;
     private ArrayList<Project> projects = new ArrayList<>();
@@ -57,7 +57,7 @@ public class PrivateProjectsFragment extends Fragment {
         db = FirebaseFirestore.getInstance();
 
         // ייבוא הפרויקטים של המשתמש לרשימה והצגה שלה
-        adapter = new ProjectsAdapter(projects);
+        adapter = new PrivateProjectsAdapter(projects);
         rvProjects.setAdapter(adapter);
         Log.d("IMPORTANT", "before update list");
 
@@ -112,11 +112,11 @@ public class PrivateProjectsFragment extends Fragment {
         adapter.updateList(filteredList);
     }
 
-    private class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.ProjectViewHolder> {
+    private class PrivateProjectsAdapter extends RecyclerView.Adapter<PrivateProjectsAdapter.ProjectViewHolder> {
 
         private ArrayList<Project> projectsList;
 
-        public ProjectsAdapter(ArrayList<Project> projectsList) {
+        public PrivateProjectsAdapter(ArrayList<Project> projectsList) {
             this.projectsList = projectsList;
         }
 

@@ -10,15 +10,23 @@
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentview"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toTopOf="@id/nvProjects"/>
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/nvProjects"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/nvProjects"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:menu="@menu/menu_projects"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:backgroundTint="#146678"
+        app:itemActiveIndicatorStyle="@style/ActiveIndicator"
+        app:itemTextColor="@color/white_1000"
+        app:itemIconTint="@color/white_1000" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
