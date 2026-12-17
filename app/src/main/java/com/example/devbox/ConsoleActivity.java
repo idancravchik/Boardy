@@ -83,6 +83,7 @@ public class ConsoleActivity extends AppCompatActivity {
         if (msg.isEmpty()) return;
 
         try {
+            msg = msg + "\n";
             port.write(msg.getBytes(StandardCharsets.UTF_8), 1000);
             tvConsole.append(msg + "\n");
             etMessage.getEditText().setText("");

@@ -24,6 +24,7 @@ const Order = {
 cGenerator.init = function(workspace) { // איפוס ויצירת משתנים
   this.definitions_ = Object.create(null);
   this.setups_ = Object.create(null);
+  this.loopStarts_ = Object.create(null);
 };
 
 cGenerator.scrub_ = function (block, code, opt_thisOnly) { //ברירת מחדל
@@ -37,6 +38,7 @@ cGenerator.scrub_ = function (block, code, opt_thisOnly) { //ברירת מחדל
 cGenerator.finish = function (code) { // אוסף הכל לקוד סופי
   const definitions = Object.values(this.definitions_).join('\n');
   const setups = Object.values(this.setups_).join('\n  ');
+  const loopStarts = Object.values(this.loopStarts_).join('\n  ');
 
   return `${definitions}
 
@@ -45,6 +47,7 @@ cGenerator.finish = function (code) { // אוסף הכל לקוד סופי
 }
 
   void loop() {
+  ${loopStarts}
   ${code}
 }
 `;
@@ -54,9 +57,7 @@ cGenerator.finish = function (code) { // אוסף הכל לקוד סופי
 
 // -------------------------------------------------------------
 
-cGenerator.forBlock['start'] = function () {
-  return '';
-};
+
 
 cGenerator.forBlock['text'] = function (block) {
   const text = block.getFieldValue('NAME');
@@ -157,17 +158,29 @@ cGenerator.forBlock['while_loop'] = function (block) {
 }
 
 cGenerator.forBlock['print'] = function (block) {
-  const text = cGenerator.valueToCode(block, 'PRINT', Order.ATOMIC) || "";
+  const text = cGenerator.valueToCode(block, 'PRINT', Order.ATOMIC) || '""';
 
-  return `USBSerial_println(${text});`;
+  return `USBSerial_println(${text});\nUSBSerial_flush();`;
 }
 cGenerator.forBlock['available'] = function (block) {
-  return `USBSerial_available()`;
+  enableSerialReader();
+  return ['__msg_ready', Order.ATOMIC];
 }
 cGenerator.forBlock['read'] = function (block) {
-  cGenerator.definitions_['read'] = '';
-  return `USBSerial_readline()`;
+  enableSerialReader();
+  return ['__last_msg', Order.ATOMIC];
 }
+
+cGenerator.forBlock['compare_text'] = function (block) {
+  cGenerator.definitions_['include_string'] = '#include <string.h>';
+  const text1 = cGenerator.valueToCode(block, 'TEXT1', Order.ATOMIC) || '""';
+  const text2 = cGenerator.valueToCode(block, 'TEXT2', Order.ATOMIC) || '""';
+
+  return [`(strcmp(${text1}, ${text2}) == 0)`, Order.EQUALITY];
+};
+
+
+
 
 cGenerator.forBlock['led_on'] = function (block) {
     const color = block.getFieldValue('COLOR');
@@ -199,17 +212,35 @@ cGenerator.forBlock['led_off'] = function (block) {
 
 
 
+//-------------------פונקציות עזר-----------------------
+function enableSerialReader() {
+  cGenerator.definitions_['include_string'] = '#include <string.h>';
+  cGenerator.definitions_['serial_reader'] = `
+#define __RX_SIZE 32
+static char __rx_buf[__RX_SIZE];
+static char __last_msg[__RX_SIZE];
+static uint8_t __rx_idx = 0;
+static uint8_t __msg_ready = 0;
 
+void __usb_update() {
+  __msg_ready = 0;
+  __last_msg[0] = '\\0';
 
+  while (USBSerial_available()) {
+    char c = USBSerial_read();
+    if (c == '\\n' || c == '\\r') {
+      if (__rx_idx > 0) {
+        __rx_buf[__rx_idx] = '\\0';
+        strcpy(__last_msg, __rx_buf);
+        __msg_ready = 1;
+        __rx_idx = 0;
+        break; // עוצר כדי לעבד הודעה אחת בכל סיבוב של loop
+      }
+    } else if (__rx_idx < __RX_SIZE - 1) {
+      __rx_buf[__rx_idx++] = c;
+    }
+  }
+}`;
 
-
-cGenerator.forBlock['init_servo'] = function (block) {
-  const pin = block.getFieldValue('PIN');
-
-  cGenerator.definitions_['include_servo'] = '#include <Servo.h>';
-  cGenerator.definitions_['var_servo'] = 'Servo myServo;';
-
-  cGenerator.setups_['setup_servo'] = `myServo.attach(${pin});`;
-
-  return `myServo.write(90);`;
-};
+  cGenerator.loopStarts_['usb_update'] = '__usb_update();';
+}

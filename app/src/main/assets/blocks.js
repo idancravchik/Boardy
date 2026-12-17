@@ -1,19 +1,5 @@
 const blocks = [
-{
-  "type": "start",
-  "tooltip": "",
-  "helpUrl": "",
-  "message0": "מתחילים כאן %1",
-  "args0": [
     {
-      "type": "input_dummy",
-      "name": "NAME"
-    }
-  ],
-  "nextStatement": null,
-  "colour": 225
-},
-{
   "type": "delay",
   "tooltip": "מחכה כמה שניות",
   "helpUrl": "",
@@ -304,6 +290,27 @@ const blocks = [
   "output": "Boolean",
   "colour": "#58A65C",
   "inputsInline": true
+},
+{
+    "type": "compare_text",
+    "message0": "%1 זהה ל %2",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "TEXT1",
+        "check": "String"
+      },
+      {
+        "type": "input_value",
+        "name": "TEXT2",
+        "check": "String"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Boolean",
+    "colour": "#F1BF42",
+    "tooltip": "בודק האם שני טקסטים זהים",
+    "helpUrl": ""
 },
 {
   "type": "led_on",

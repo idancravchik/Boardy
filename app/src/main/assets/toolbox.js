@@ -23,6 +23,10 @@ const toolbox = {
     },
     {
       "kind": "block",
+      "type": "compare_text"
+    },
+    {
+      "kind": "block",
       "type": "connect"
     },
     {

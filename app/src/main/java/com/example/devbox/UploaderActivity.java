@@ -39,6 +39,7 @@ public class UploaderActivity extends AppCompatActivity {
     private ImageView loaderAvd;
     private ImageView btnBack;
     private DepthButton btnHome;
+    private DepthButton btnConsole;
     private TextView tvUpload;
     private TextView tvProjectName;
     private TextView tvLoaderText;
@@ -77,6 +78,8 @@ public class UploaderActivity extends AppCompatActivity {
         tvUploadCompleted = findViewById(R.id.tvUploadCompleted);
         btnBack = findViewById(R.id.btnBack);
         btnHome = findViewById(R.id.btnHome);
+        btnConsole = findViewById(R.id.btnConsole);
+
         btnUpload = findViewById(R.id.btUpload);
         loaderAvd = findViewById(R.id.imgloader);
 
@@ -124,12 +127,13 @@ public class UploaderActivity extends AppCompatActivity {
             startActivity(new Intent(UploaderActivity.this, MainActivity.class));
         });
         //חזרה למסך הבית
-        btnHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(UploaderActivity.this, MainActivity.class));
-                finish();
-            }
+        btnHome.setOnClickListener(view -> {
+            startActivity(new Intent(UploaderActivity.this, MainActivity.class));
+            finish();
+        });
+        btnConsole.setOnClickListener(view -> {
+            startActivity(new Intent(UploaderActivity.this, ConsoleActivity.class));
+            finish();
         });
         //העלאת הקוד בסוף הכפתור
         btnUpload.setOnUploadTriggerListener(() -> {
