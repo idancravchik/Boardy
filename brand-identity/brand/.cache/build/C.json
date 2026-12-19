@@ -1,0 +1,228 @@
+{
+ "inputs_sha256": "3496b63a57b49f195d53853703031026b698e9ede58a79c298b472338b13090c",
+ "findings": [
+  {
+   "id": "palette.distinct.light.success-primary",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 7.67,
+   "threshold": 10.0,
+   "message": "light: success #087868 and primary #0b7d56 are only CIEDE2000 7.7 apart; users may read one as the other",
+   "suggested_fix": {
+    "change": "modes.light.success",
+    "from": "#087868",
+    "to": "#006859",
+    "how": "darken by OKLCH L -0.05, same hue"
+   },
+   "roles": [
+    "light.success",
+    "light.primary"
+   ]
+  },
+  {
+   "id": "palette.cvd.light.tritan.primary-accent",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 3.62,
+   "threshold": 10.0,
+   "message": "light: primary and accent collapse to CIEDE2000 3.6 for tritanopia (#31758a vs #007a99)",
+   "suggested_fix": {
+    "change": "modes.light.accent",
+    "from": "#1668d6",
+    "to": "#307eee",
+    "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.07, same hue"
+   },
+   "roles": [
+    "light.primary",
+    "light.accent"
+   ]
+  },
+  {
+   "id": "palette.cvd.dark.tritan.primary-accent",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 9.26,
+   "threshold": 10.0,
+   "message": "dark: primary and accent collapse to CIEDE2000 9.3 for tritanopia (#408da5 vs #46aac7)",
+   "suggested_fix": {
+    "change": "modes.dark.accent",
+    "from": "#629ef8",
+    "to": "#65a1fb",
+    "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.01, same hue"
+   },
+   "roles": [
+    "dark.primary",
+    "dark.accent"
+   ]
+  },
+  {
+   "id": "palette.isoluminant.light.primary-light.accent",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 0.7,
+   "threshold": 12.0,
+   "message": "#0b7d56 and #1668d6 are both saturated (C* 41/66) with almost equal lightness (Delta L* 0.7); edges between them vibrate and text on either is unreadable",
+   "suggested_fix": {
+    "change": "light.accent",
+    "from": "#1668d6",
+    "to": "#0048b4",
+    "how": "darken by OKLCH L -0.10, same hue"
+   },
+   "roles": [
+    "light.primary",
+    "light.accent"
+   ]
+  },
+  {
+   "id": "palette.isoluminant.dark.primary-dark.accent",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 9.6,
+   "threshold": 12.0,
+   "message": "#1d966a and #629ef8 are both saturated (C* 45/51) with almost equal lightness (Delta L* 9.6); edges between them vibrate and text on either is unreadable",
+   "suggested_fix": {
+    "change": "dark.accent",
+    "from": "#629ef8",
+    "to": "#6aa6ff",
+    "how": "lighten by OKLCH L +0.03, same hue"
+   },
+   "roles": [
+    "dark.primary",
+    "dark.accent"
+   ]
+  },
+  {
+   "id": "palette.structure.lightness-range",
+   "component": "palette",
+   "severity": "warn",
+   "measured": 0.7,
+   "threshold": 25,
+   "message": "brand and action colours span only Delta L* 0.7; without a clear light/dark step between them the palette reads flat (lightness contrast is the strongest harmony predictor, O'Donovan 2011)",
+   "suggested_fix": {
+    "change": "brand/accent",
+    "how": "move the accent (not a locked brand colour) at least 25 L* away from the primary"
+   },
+   "roles": [
+    "brand",
+    "light.primary",
+    "light.accent"
+   ]
+  },
+  {
+   "id": "palette.contrast.light.border-on-background",
+   "component": "palette",
+   "severity": "info",
+   "measured": 1.35,
+   "threshold": 3.0,
+   "message": "light: border #d3dad8 on background #f7faf9 is 1.35:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+   "suggested_fix": {
+    "change": "modes.light.border",
+    "from": "#d3dad8",
+    "to": "#8b9290",
+    "how": "darken by OKLCH L -0.23, same hue",
+    "ratio_after": 3.02
+   },
+   "roles": [
+    "light.border",
+    "light.background"
+   ]
+  },
+  {
+   "id": "palette.contrast.dark.border-on-background",
+   "component": "palette",
+   "severity": "info",
+   "measured": 1.88,
+   "threshold": 3.0,
+   "message": "dark: border #3c433f on background #0b110e is 1.88:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+   "suggested_fix": {
+    "change": "modes.dark.border",
+    "from": "#3c433f",
+    "to": "#6e7571",
+    "how": "use neutral-500 (same scale)",
+    "ratio_after": 4.04
+   },
+   "roles": [
+    "dark.border",
+    "dark.background"
+   ]
+  },
+  {
+   "id": "palette.gamut.brand-1",
+   "component": "palette",
+   "severity": "info",
+   "measured": 0.98,
+   "threshold": 0.9,
+   "message": "#0b7d56 sits at the sRGB gamut edge (98% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+   "suggested_fix": null,
+   "roles": [
+    "brand-1"
+   ]
+  },
+  {
+   "id": "palette.gamut.brand-2",
+   "component": "palette",
+   "severity": "info",
+   "measured": 0.92,
+   "threshold": 0.9,
+   "message": "#1668d6 sits at the sRGB gamut edge (92% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+   "suggested_fix": null,
+   "roles": [
+    "brand-2"
+   ]
+  },
+  {
+   "id": "palette.structure.greyscale.brand-1-brand-2",
+   "component": "palette",
+   "severity": "info",
+   "measured": 0.7,
+   "threshold": 15.0,
+   "message": "#0b7d56 and #1668d6 differ by only Delta L* 0.7; side by side in a logo they merge in greyscale/one-colour print",
+   "suggested_fix": null,
+   "roles": [
+    "brand-1",
+    "brand-2"
+   ]
+  },
+  {
+   "id": "palette.harmony.primary-accent",
+   "component": "palette",
+   "severity": "info",
+   "measured": -0.69,
+   "threshold": -0.3,
+   "message": "Ou-Luo two-colour model scores #0b7d56 + #1668d6 at -0.69 (negative = less harmonious on a grey CRT test, no context): model signal only; the pairing table in references/pairing.md takes precedence",
+   "suggested_fix": null,
+   "roles": [
+    "light.primary",
+    "light.accent"
+   ]
+  },
+  {
+   "id": "type.display+text.coverage.en_Latn.extended",
+   "component": "type",
+   "severity": "info",
+   "measured": "101/102",
+   "threshold": "100% auxiliary + punctuation",
+   "message": "Rubik lacks English auxiliary/punctuation characters: ʻ",
+   "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+  },
+  {
+   "id": "type.display+text.confusables",
+   "component": "type",
+   "severity": "warn",
+   "measured": 0.926,
+   "threshold": "0.9 (heuristic, uncalibrated)",
+   "message": "Rubik: I/l look alike at small sizes (IoU 0.93 at 48 px)",
+   "suggested_fix": "no ss/cv alternates; choose another face for small text and data"
+  },
+  {
+   "id": "type.display+text.web-weight",
+   "component": "type",
+   "severity": "info",
+   "measured": 34,
+   "threshold": null,
+   "message": "Rubik: ~34 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+   "suggested_fix": null
+  }
+ ],
+ "hits": []
+}

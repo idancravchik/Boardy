@@ -1,0 +1,512 @@
+{
+  "schema": "brand-identity/sets@1",
+  "sets": [
+    {
+      "identity": {
+        "set": {
+          "id": "A",
+          "name": "Snap Peg",
+          "recommended": true,
+          "mechanism": "A tactile snap-cap silhouette with a recessed pin socket drives the chunky rounded Hebrew wordmark and a high-energy cobalt-and-coral light palette built for physical maker switches.",
+          "expression_move": "Punchy coral-vermilion accents against crisp electric cobalt on bright studio paper.",
+          "differs_by": "Breaks away from Scratch's orange, Arduino's deep teal, micro:bit's cyan-green, and Tinkercad's rainbow blocks with an ownable cobalt-and-coral tactile switch system."
+        },
+        "axes": {
+          "warm_cool": 0,
+          "playful_serious": -2,
+          "quiet_loud": 1,
+          "friend_authority": -2
+        },
+        "type": {
+          "pairing_mode": "contrast",
+          "display": {
+            "family": "Fredoka",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              700
+            ],
+            "location": {
+              "wght": 700,
+              "wdth": 100
+            },
+            "features": [],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "system-ui, sans-serif",
+            "file": null
+          },
+          "text": {
+            "family": "IBM Plex Sans Hebrew",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400,
+              600
+            ],
+            "location": {},
+            "features": [
+              "tnum"
+            ],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "system-ui, sans-serif",
+            "file": null
+          },
+          "mono": null
+        },
+        "logo": {
+          "type": "symbol+wordmark",
+          "concept": "A tactile switch cap with a punched pin socket and one glowing snap-peg.",
+          "symbol": "logo/symbol.svg",
+          "wordmark": {
+            "text": "בורדי",
+            "role": "display",
+            "location": null,
+            "tracking": 0,
+            "case": "as-is"
+          },
+          "monogram": null,
+          "lockups": [
+            "horizontal",
+            "stacked"
+          ],
+          "colors": {
+            "cap-body": "primary",
+            "top-tab": "primary",
+            "snap-peg": "brand-2",
+            "wordmark": "text"
+          },
+          "tags": [
+            "abstract-geometric"
+          ],
+          "defect": "The accent snap-peg circle merged into the solid cap body in one-colour renders; subtract a ring gap around the snap-peg so both sockets stay visible at 16 px and in one colour.",
+          "lockup": {
+            "symbol_scale": 1.3
+          },
+          "clear_space": {
+            "unit": "cap-height",
+            "multiple": 1,
+            "inferred": true
+          },
+          "min_size": {
+            "px": 16,
+            "mm": 6
+          }
+        },
+        "palette_build": {
+          "strategy": null,
+          "accent": null,
+          "light_bg": "#F8FAFC",
+          "dark_bg": null,
+          "neutral_tint": null,
+          "neutral_chroma": 0.014,
+          "extra": []
+        },
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [],
+        "rationale": [
+          {
+            "claim": "Rounded shapes and bold rounded display type reinforce a friendly, playful maker tone suitable for grades 4-8.",
+            "evidence": "limited",
+            "source": "references/logo.md (Jiang et al. 2016) & references/type.md (Velasco et al. 2015)"
+          },
+          {
+            "claim": "Cobalt primary and coral accent keep a clear lightness and hue separation from Scratch, Arduino, and micro:bit.",
+            "evidence": "judgement",
+            "source": "competitor positioning"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Snap Peg",
+        "direction": "Electric cobalt switch cap with coral spark accent on crisp light studio paper.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Cobalt Switch",
+            "hex": "#1A56DB",
+            "source": "chosen",
+            "locked": true,
+            "usage": "primary buttons, logo body, active focus",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          },
+          {
+            "id": "brand-2",
+            "name": "Coral Spark",
+            "hex": "#E0442B",
+            "source": "chosen",
+            "locked": true,
+            "usage": "snap-peg accent, live flash highlights, badges",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          }
+        ],
+        "feels": [
+          "fun",
+          "cool",
+          "breezy"
+        ]
+      },
+      "symbol_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect id=\"top-tab\" x=\"32\" y=\"6\" width=\"36\" height=\"16\" rx=\"7\" data-color=\"primary\"/><rect id=\"cap-body\" x=\"10\" y=\"16\" width=\"80\" height=\"74\" rx=\"22\" data-color=\"primary\"/><circle id=\"pin-socket\" cx=\"34\" cy=\"53\" r=\"13\" data-op=\"subtract\"/><circle id=\"peg-ring\" cx=\"67\" cy=\"53\" r=\"15\" data-op=\"subtract\"/><circle id=\"snap-peg\" cx=\"67\" cy=\"53\" r=\"9.5\" data-color=\"brand-2\"/></svg>",
+      "symbol_small_svg": null,
+      "wordmark_detail_svg": null,
+      "app_icon_svg": null,
+      "misuse_svgs": null
+    },
+    {
+      "identity": {
+        "set": {
+          "id": "B",
+          "name": "Maker Stamp",
+          "recommended": false,
+          "mechanism": "A workshop rubber-stamp wordmark punches a circular peg-hole into heavy Hebrew display letterforms, backed by berry-crimson ink and workshop-teal highlights on clean notebook paper.",
+          "expression_move": "Chunky expressive Hebrew display typography carrying the brand as a wordmark-only identity.",
+          "differs_by": "Drops the pictorial hardware icon used by Scratch, Arduino, micro:bit, and Tinkercad in favour of a bold Hebrew poster wordmark and berry-crimson palette."
+        },
+        "axes": {
+          "warm_cool": -2,
+          "playful_serious": -1,
+          "quiet_loud": 2,
+          "friend_authority": -2
+        },
+        "type": {
+          "pairing_mode": "data-face",
+          "display": {
+            "family": "Suez One",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400
+            ],
+            "location": {},
+            "features": [],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "Georgia, serif",
+            "file": null
+          },
+          "text": {
+            "family": "M PLUS Rounded 1c",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400,
+              700
+            ],
+            "location": {},
+            "features": [
+              "tnum"
+            ],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "system-ui, sans-serif",
+            "file": null
+          },
+          "mono": {
+            "family": "Cascadia Mono",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400,
+              700
+            ],
+            "location": {
+              "wght": 400
+            },
+            "features": [
+              "tnum"
+            ],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "monospace",
+            "file": null
+          }
+        },
+        "logo": {
+          "type": "wordmark",
+          "concept": "A bold stamped Hebrew wordmark punched with one workshop peg-dot.",
+          "symbol": null,
+          "wordmark": {
+            "text": "בורדי",
+            "role": "display",
+            "location": null,
+            "tracking": 0,
+            "case": "as-is"
+          },
+          "monogram": null,
+          "lockups": [
+            "horizontal"
+          ],
+          "colors": {
+            "wordmark": "primary",
+            "bet-rivet": "accent"
+          },
+          "tags": [],
+          "defect": "Add the ownable workshop peg-rivet inside the bet counter via wordmark_detail_svg so the wordmark carries the mechanism directly.",
+          "clear_space": {
+            "unit": "cap-height",
+            "multiple": 1,
+            "inferred": true
+          },
+          "min_size": {
+            "px": 24,
+            "mm": 8
+          }
+        },
+        "palette_build": {
+          "strategy": null,
+          "accent": null,
+          "light_bg": "#FCFAFA",
+          "dark_bg": null,
+          "neutral_tint": null,
+          "neutral_chroma": 0.01,
+          "extra": []
+        },
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [],
+        "rationale": [
+          {
+            "claim": "Wordmark-led identity avoids the pictorial-icon formula common across student hardware tools.",
+            "evidence": "practice",
+            "source": "references/ai-defaults.md"
+          },
+          {
+            "claim": "Dedicated monospace data face keeps sensor values and serial console readings steady alongside a rounded UI text face.",
+            "evidence": "practice",
+            "source": "references/type.md"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Maker Stamp",
+        "direction": "Berry-crimson stamp ink with workshop-teal highlights on bright notebook white.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Berry Stamp",
+            "hex": "#C41E4A",
+            "source": "chosen",
+            "locked": true,
+            "usage": "wordmark, primary buttons, active headings",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          },
+          {
+            "id": "brand-2",
+            "name": "Workshop Teal",
+            "hex": "#0D7F8C",
+            "source": "chosen",
+            "locked": true,
+            "usage": "peg highlights, badges, secondary callouts",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          }
+        ],
+        "feels": [
+          "energetic",
+          "local",
+          "crafty"
+        ]
+      },
+      "symbol_svg": null,
+      "symbol_small_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><polygon id=\"stamp-tile\" points=\"12,24 28,8 88,8 88,88 12,88\" data-color=\"primary\"/><circle id=\"stamp-hole\" cx=\"37\" cy=\"48\" r=\"13\" data-op=\"subtract\"/><circle id=\"stamp-pin-ring\" cx=\"68\" cy=\"48\" r=\"14\" data-op=\"subtract\"/><circle id=\"stamp-pin\" cx=\"68\" cy=\"48\" r=\"9\" data-color=\"accent\"/></svg>",
+      "wordmark_detail_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle id=\"bet-rivet\" cx=\"270\" cy=\"56\" r=\"9.5\" data-color=\"accent\"/></svg>",
+      "app_icon_svg": null,
+      "misuse_svgs": null
+    },
+    {
+      "identity": {
+        "set": {
+          "id": "C",
+          "name": "Twin Tile",
+          "recommended": false,
+          "mechanism": "Two offset modular tiles snapping together on a pegboard unify an asymmetric twin-block mark, a single rounded-grotesk family, and a pine-emerald and azure light palette.",
+          "expression_move": "Asymmetric interlocking emerald-and-azure blocks with a punched socket.",
+          "differs_by": "Moves past Scratch's cartoon mascot, Tinkercad's rainbow bricks, and Arduino's dense clinical teal with a clean two-tone tile that scales comfortably into eighth grade."
+        },
+        "axes": {
+          "warm_cool": 2,
+          "playful_serious": 0,
+          "quiet_loud": -1,
+          "friend_authority": 0
+        },
+        "type": {
+          "pairing_mode": "single-family",
+          "display": {
+            "family": "Rubik",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              800
+            ],
+            "location": {
+              "wght": 800
+            },
+            "features": [],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "system-ui, sans-serif",
+            "file": null
+          },
+          "text": {
+            "family": "Rubik",
+            "source": "google",
+            "license": "OFL-1.1",
+            "weights": [
+              400,
+              600
+            ],
+            "location": {
+              "wght": 400
+            },
+            "features": [
+              "tnum"
+            ],
+            "case": "as-is",
+            "tracking": 0,
+            "fallback": "system-ui, sans-serif",
+            "file": null
+          },
+          "mono": null
+        },
+        "logo": {
+          "type": "symbol+wordmark",
+          "concept": "Two offset interlocking modular blocks snapped with one punched socket.",
+          "symbol": "logo/symbol.svg",
+          "wordmark": {
+            "text": "בורדי",
+            "role": "display",
+            "location": null,
+            "tracking": 0,
+            "case": "as-is"
+          },
+          "monogram": null,
+          "lockups": [
+            "horizontal",
+            "stacked"
+          ],
+          "colors": {
+            "tile-left": "primary",
+            "tile-right": "brand-2",
+            "wordmark": "text"
+          },
+          "tags": [
+            "abstract-geometric"
+          ],
+          "defect": "Removed the touching bridge that triggered a segment-lightness warning and looked key-like; separated the twin tiles with a crisp air gap and paired sockets.",
+          "lockup": {
+            "symbol_scale": 1.3
+          },
+          "clear_space": {
+            "unit": "cap-height",
+            "multiple": 1,
+            "inferred": true
+          },
+          "min_size": {
+            "px": 16,
+            "mm": 6
+          },
+          "misuse": [
+            {"do": "stretch"},
+            {"do": "rotate"},
+            {"do": "recolour"},
+            {"do": "effects"},
+            {"svg": "logo/misuse-1.svg", "label": "Do not level the offset tiles"},
+            {"svg": "logo/misuse-2.svg", "label": "Do not fill the socket holes"}
+          ]
+        },
+        "palette_build": {
+          "strategy": null,
+          "accent": null,
+          "light_bg": "#F7FAF9",
+          "dark_bg": null,
+          "neutral_tint": null,
+          "neutral_chroma": 0.012,
+          "extra": []
+        },
+        "card": {
+          "ground": "light"
+        },
+        "defaults_used": [],
+        "rationale": [
+          {
+            "claim": "Single variable rounded-grotesk family keeps Hebrew and English UI weight light while giving 800-weight display contrast.",
+            "evidence": "practice",
+            "source": "references/type.md"
+          },
+          {
+            "claim": "Pine emerald paired with bright azure stays cool and fresh without falling into generic startup purple or dark tech clichés.",
+            "evidence": "judgement",
+            "source": "competitor positioning"
+          }
+        ]
+      },
+      "palette": {
+        "schema": "brand-identity/palette@1",
+        "name": "Twin Tile",
+        "direction": "Pine emerald paired with bright azure on crisp mint-tinted studio white.",
+        "brand": [
+          {
+            "id": "brand-1",
+            "name": "Pine Studio",
+            "hex": "#0B7D56",
+            "source": "chosen",
+            "locked": true,
+            "usage": "primary tile, key actions, headings",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          },
+          {
+            "id": "brand-2",
+            "name": "Azure Snap",
+            "hex": "#1668D6",
+            "source": "chosen",
+            "locked": true,
+            "usage": "secondary tile, block highlights, links",
+            "print": {
+              "lab_d50": null,
+              "cmyk": null,
+              "pantone_ref": null
+            }
+          }
+        ],
+        "feels": [
+          "clever",
+          "fresh",
+          "modular"
+        ]
+      },
+      "symbol_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect id=\"tile-left\" x=\"8\" y=\"26\" width=\"39\" height=\"60\" rx=\"12\" data-color=\"primary\"/><circle id=\"left-socket\" cx=\"27.5\" cy=\"64\" r=\"9\" data-op=\"subtract\"/><rect id=\"tile-right\" x=\"53\" y=\"14\" width=\"39\" height=\"60\" rx=\"12\" data-color=\"brand-2\"/><circle id=\"right-socket\" cx=\"72.5\" cy=\"36\" r=\"9\" data-op=\"subtract\"/></svg>",
+      "symbol_small_svg": null,
+      "wordmark_detail_svg": null,
+      "app_icon_svg": null,
+      "misuse_svgs": {
+        "misuse-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path id=\"tile-left\" fill-rule=\"evenodd\" data-color=\"primary\" d=\"M20 20L35 20C41.627 20 47 25.373 47 32L47 68C47 74.627 41.627 80 35 80L20 80C13.373 80 8 74.627 8 68L8 32C8 25.373 13.373 20 20 20ZM36.5 58C36.5 53.029 32.471 49 27.5 49C22.529 49 18.5 53.029 18.5 58C18.5 62.971 22.529 67 27.5 67C32.471 67 36.5 62.971 36.5 58Z\"/><path id=\"tile-right\" fill-rule=\"evenodd\" data-color=\"brand-2\" d=\"M65 20L80 20C86.627 20 92 25.373 92 32L92 68C92 74.627 86.627 80 80 80L65 80C58.373 80 53 74.627 53 68L53 32C53 25.373 58.373 20 65 20ZM81.5 42C81.5 37.029 77.471 33 72.5 33C67.529 33 63.5 37.029 63.5 42C63.5 46.971 67.529 51 72.5 51C77.471 51 81.5 46.971 81.5 42Z\"/></svg>",
+        "misuse-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect id=\"tile-left\" x=\"8\" y=\"26\" width=\"39\" height=\"60\" rx=\"12\" data-color=\"primary\"/><rect id=\"tile-right\" x=\"53\" y=\"14\" width=\"39\" height=\"60\" rx=\"12\" data-color=\"brand-2\"/></svg>"
+      }
+    }
+  ]
+}

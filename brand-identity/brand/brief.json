@@ -1,0 +1,46 @@
+{
+  "schema": "brand-identity/brief@1",
+  "brand": "בורדי",
+  "tagline": "מוכנים להתחיל ליצור?",
+  "site": null,
+  "languages": [
+    "he",
+    "en"
+  ],
+  "doc_lang": "en",
+  "numbers": true,
+  "components": {
+    "logo": "new",
+    "type": "new",
+    "palette": "new"
+  },
+  "sources": {},
+  "sets": 3,
+  "sector": "Educational hardware & block-coding app",
+  "audience": "Makers and students in grades 4-8",
+  "attributes": [
+    "fun",
+    "cool",
+    "breezy"
+  ],
+  "competitors": [
+    "micro:bit / MakeCode",
+    "Scratch",
+    "Arduino",
+    "Tinkercad"
+  ],
+  "axes": [],
+  "copy": {
+    "sentence": {
+      "he": "בונים מעגלים, מתכנתים בבלוקים וצורבים ישר מהטלפון.",
+      "en": "Build circuits, snap blocks, and flash your board straight from Android."
+    },
+    "nav": [
+      "פרויקט חדש",
+      "הפרויקטים שלי",
+      "פרויקטים ציבוריים",
+      "לוחות בקרה"
+    ],
+    "cta": "פרויקט חדש"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "sha256": "8965d5096a70c8e81b9c1ac1bae5b6309ab26a3bcb3addf9d89c97fae76f3465",
+    "anchors": 27,
+    "defect": ""
+  },
+  {
+    "sha256": "c38bd98a03153f7e1e89437f248fd43d0c2ab7e22b84474cd8860833ef02507c",
+    "anchors": 28,
+    "defect": "Removed the touching bridge that triggered a segment-lightness warning and looked key-like; separated the twin tiles with a crisp air gap and paired sockets."
+  }
+]

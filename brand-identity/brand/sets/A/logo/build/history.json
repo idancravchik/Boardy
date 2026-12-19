@@ -1,0 +1,12 @@
+[
+  {
+    "sha256": "480a7df8f76e219b2f0a86f532961dfe8fadb9b30558711f9604a73439f6a3ac",
+    "anchors": 32,
+    "defect": ""
+  },
+  {
+    "sha256": "b803d32a0d8a3ace399f2e304abc79bbcd4683077ad76fce9e721e07b4e3977e",
+    "anchors": 32,
+    "defect": "The accent snap-peg circle merged into the solid cap body in one-colour renders; subtract a ring gap around the snap-peg so both sockets stay visible at 16 px and in one colour."
+  }
+]

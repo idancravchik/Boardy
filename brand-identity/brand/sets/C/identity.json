@@ -1,0 +1,444 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "בורדי",
+    "tagline": "מוכנים להתחיל ליצור?",
+    "languages": [
+      "he",
+      "en"
+    ],
+    "doc_lang": "en",
+    "sector": "Educational hardware & block-coding app",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "he": "בונים מעגלים, מתכנתים בבלוקים וצורבים ישר מהטלפון.",
+        "en": "Build circuits, snap blocks, and flash your board straight from Android."
+      },
+      "nav": [
+        "פרויקט חדש",
+        "הפרויקטים שלי",
+        "פרויקטים ציבוריים",
+        "לוחות בקרה"
+      ],
+      "cta": "פרויקט חדש"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "b36b2fdef365d0bf97ca0d42fb31a2836a6f05abf7be1878d561709ae3353da6"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 8,
+      "info": 8
+    },
+    "findings": [
+      {
+        "id": "palette.distinct.light.success-primary",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 7.67,
+        "threshold": 10.0,
+        "message": "light: success #087868 and primary #0b7d56 are only CIEDE2000 7.7 apart; users may read one as the other",
+        "suggested_fix": {
+          "change": "modes.light.success",
+          "from": "#087868",
+          "to": "#006859",
+          "how": "darken by OKLCH L -0.05, same hue"
+        },
+        "roles": [
+          "light.success",
+          "light.primary"
+        ]
+      },
+      {
+        "id": "palette.cvd.light.tritan.primary-accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 3.62,
+        "threshold": 10.0,
+        "message": "light: primary and accent collapse to CIEDE2000 3.6 for tritanopia (#31758a vs #007a99)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#1668d6",
+          "to": "#307eee",
+          "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.07, same hue"
+        },
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.cvd.dark.tritan.primary-accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 9.26,
+        "threshold": 10.0,
+        "message": "dark: primary and accent collapse to CIEDE2000 9.3 for tritanopia (#408da5 vs #46aac7)",
+        "suggested_fix": {
+          "change": "modes.dark.accent",
+          "from": "#629ef8",
+          "to": "#65a1fb",
+          "how": "never carry meaning by colour alone (icon/label); or lighten by OKLCH L +0.01, same hue"
+        },
+        "roles": [
+          "dark.primary",
+          "dark.accent"
+        ]
+      },
+      {
+        "id": "palette.isoluminant.light.primary-light.accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 0.7,
+        "threshold": 12.0,
+        "message": "#0b7d56 and #1668d6 are both saturated (C* 41/66) with almost equal lightness (Delta L* 0.7); edges between them vibrate and text on either is unreadable",
+        "suggested_fix": {
+          "change": "light.accent",
+          "from": "#1668d6",
+          "to": "#0048b4",
+          "how": "darken by OKLCH L -0.10, same hue"
+        },
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.isoluminant.dark.primary-dark.accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 9.6,
+        "threshold": 12.0,
+        "message": "#1d966a and #629ef8 are both saturated (C* 45/51) with almost equal lightness (Delta L* 9.6); edges between them vibrate and text on either is unreadable",
+        "suggested_fix": {
+          "change": "dark.accent",
+          "from": "#629ef8",
+          "to": "#6aa6ff",
+          "how": "lighten by OKLCH L +0.03, same hue"
+        },
+        "roles": [
+          "dark.primary",
+          "dark.accent"
+        ]
+      },
+      {
+        "id": "palette.structure.lightness-range",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 0.7,
+        "threshold": 25,
+        "message": "brand and action colours span only Delta L* 0.7; without a clear light/dark step between them the palette reads flat (lightness contrast is the strongest harmony predictor, O'Donovan 2011)",
+        "suggested_fix": {
+          "change": "brand/accent",
+          "how": "move the accent (not a locked brand colour) at least 25 L* away from the primary"
+        },
+        "roles": [
+          "brand",
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.35,
+        "threshold": 3.0,
+        "message": "light: border #d3dad8 on background #f7faf9 is 1.35:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#d3dad8",
+          "to": "#8b9290",
+          "how": "darken by OKLCH L -0.23, same hue",
+          "ratio_after": 3.02
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.88,
+        "threshold": 3.0,
+        "message": "dark: border #3c433f on background #0b110e is 1.88:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#3c433f",
+          "to": "#6e7571",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.04
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-1",
+        "component": "palette",
+        "severity": "info",
+        "measured": 0.98,
+        "threshold": 0.9,
+        "message": "#0b7d56 sits at the sRGB gamut edge (98% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-2",
+        "component": "palette",
+        "severity": "info",
+        "measured": 0.92,
+        "threshold": 0.9,
+        "message": "#1668d6 sits at the sRGB gamut edge (92% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-2"
+        ]
+      },
+      {
+        "id": "palette.structure.greyscale.brand-1-brand-2",
+        "component": "palette",
+        "severity": "info",
+        "measured": 0.7,
+        "threshold": 15.0,
+        "message": "#0b7d56 and #1668d6 differ by only Delta L* 0.7; side by side in a logo they merge in greyscale/one-colour print",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1",
+          "brand-2"
+        ]
+      },
+      {
+        "id": "palette.harmony.primary-accent",
+        "component": "palette",
+        "severity": "info",
+        "measured": -0.69,
+        "threshold": -0.3,
+        "message": "Ou-Luo two-colour model scores #0b7d56 + #1668d6 at -0.69 (negative = less harmonious on a grey CRT test, no context): model signal only; the pairing table in references/pairing.md takes precedence",
+        "suggested_fix": null,
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "type.display+text.coverage.en_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "101/102",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Rubik lacks English auxiliary/punctuation characters: ʻ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display+text.confusables",
+        "component": "type",
+        "severity": "warn",
+        "measured": 0.926,
+        "threshold": "0.9 (heuristic, uncalibrated)",
+        "message": "Rubik: I/l look alike at small sizes (IoU 0.93 at 48 px)",
+        "suggested_fix": "no ss/cv alternates; choose another face for small text and data"
+      },
+      {
+        "id": "type.display+text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 34,
+        "threshold": null,
+        "message": "Rubik: ~34 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "cohesion.sets-close",
+        "component": "cohesion",
+        "severity": "warn",
+        "measured": [
+          "A–B"
+        ],
+        "threshold": "2 axes, 2 steps",
+        "message": "sets too alike on the axes: A–B differ by 2+ steps on fewer than 2 axes (heuristic)",
+        "suggested_fix": null
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "C",
+    "name": "Twin Tile",
+    "recommended": false,
+    "mechanism": "Two offset modular tiles snapping together on a pegboard unify an asymmetric twin-block mark, a single rounded-grotesk family, and a pine-emerald and azure light palette.",
+    "expression_move": "Asymmetric interlocking emerald-and-azure blocks with a punched socket.",
+    "differs_by": "Moves past Scratch's cartoon mascot, Tinkercad's rainbow bricks, and Arduino's dense clinical teal with a clean two-tone tile that scales comfortably into eighth grade."
+  },
+  "axes": {
+    "warm_cool": 2,
+    "playful_serious": 0,
+    "quiet_loud": -1,
+    "friend_authority": 0
+  },
+  "type": {
+    "pairing_mode": "single-family",
+    "display": {
+      "family": "Rubik",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        800
+      ],
+      "location": {
+        "wght": 800
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+    },
+    "text": {
+      "family": "Rubik",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400,
+        600
+      ],
+      "location": {
+        "wght": 400
+      },
+      "features": [
+        "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+    },
+    "mono": null
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "concept": "Two offset interlocking modular blocks snapped with one punched socket.",
+    "symbol": "logo/symbol.svg",
+    "wordmark": {
+      "text": "בורדי",
+      "role": "display",
+      "location": null,
+      "tracking": 0,
+      "case": "as-is"
+    },
+    "monogram": null,
+    "lockups": [
+      "horizontal",
+      "stacked"
+    ],
+    "colors": {
+      "tile-left": "primary",
+      "tile-right": "brand-2",
+      "wordmark": "text"
+    },
+    "tags": [
+      "abstract-geometric"
+    ],
+    "defect": "Removed the touching bridge that triggered a segment-lightness warning and looked key-like; separated the twin tiles with a crisp air gap and paired sockets.",
+    "lockup": {
+      "symbol_scale": 1.3
+    },
+    "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+    },
+    "min_size": {
+      "px": 16,
+      "mm": 6
+    },
+    "misuse": [
+      {
+        "do": "stretch"
+      },
+      {
+        "do": "rotate"
+      },
+      {
+        "do": "recolour"
+      },
+      {
+        "do": "effects"
+      },
+      {
+        "svg": "logo/misuse-1.svg",
+        "label": "Do not level the offset tiles"
+      },
+      {
+        "svg": "logo/misuse-2.svg",
+        "label": "Do not fill the socket holes"
+      }
+    ]
+  },
+  "palette_build": {
+    "strategy": null,
+    "accent": null,
+    "light_bg": "#F7FAF9",
+    "dark_bg": null,
+    "neutral_tint": null,
+    "neutral_chroma": 0.012,
+    "extra": []
+  },
+  "card": {
+    "ground": "light"
+  },
+  "defaults_used": [],
+  "rationale": [
+    {
+      "claim": "Single variable rounded-grotesk family keeps Hebrew and English UI weight light while giving 800-weight display contrast.",
+      "evidence": "practice",
+      "source": "references/type.md"
+    },
+    {
+      "claim": "Pine emerald paired with bright azure stays cool and fresh without falling into generic startup purple or dark tech clichés.",
+      "evidence": "judgement",
+      "source": "competitor positioning"
+    }
+  ]
+}
