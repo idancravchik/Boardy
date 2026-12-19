@@ -1,0 +1,17 @@
+{
+  "schema": "brand-identity/audit@1",
+  "findings": [
+    {
+      "id": "logo.thin-feature",
+      "component": "logo",
+      "severity": "warn",
+      "measured": {
+        "stroke_px2": 0.32,
+        "gap_px2": 1.9
+      },
+      "threshold": ">= 1 px = 6.2 units (heuristic, uncalibrated)",
+      "message": "symbol at 16 px (min size): strokes/gaps thinner than 1 px (lost 0.32 px², clogged 1.9 px²)",
+      "suggested_fix": "add symbol_small_svg for small sizes, or raise logo.min_size.px (or thicken the thin part / widen the gap)"
+    }
+  ]
+}

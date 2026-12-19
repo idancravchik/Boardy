@@ -1,0 +1,86 @@
+{
+ "units": "wordmark: cap height 100, cap top y=0, baseline y=100, x from the pen origin; index = data-glyph",
+ "text": "בורדי",
+ "glyphs": [
+  {
+   "index": 1,
+   "char": "ב",
+   "x0": 237.34,
+   "x1": 320.41,
+   "pen_x": 234.01,
+   "advance": 89.15,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     281.46,
+     308.1
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "char": "ו",
+   "x0": 202.89,
+   "x1": 229.38,
+   "pen_x": 198.12,
+   "advance": 35.89,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     202.89,
+     229.38
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "char": "ר",
+   "x0": 123.44,
+   "x1": 194.07,
+   "pen_x": 121.42,
+   "advance": 76.7,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     167.56,
+     194.06
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "char": "ד",
+   "x0": 39.22,
+   "x1": 117.95,
+   "pen_x": 35.89,
+   "advance": 85.53,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     76.99,
+     103.47
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "char": "י",
+   "x0": 4.78,
+   "x1": 31.26,
+   "pen_x": 0.0,
+   "advance": 35.89,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     6.24,
+     29.87
+    ]
+   ]
+  }
+ ]
+}

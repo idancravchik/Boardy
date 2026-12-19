@@ -1,0 +1,28 @@
+{
+  "display": {
+    "family": "Fredoka",
+    "file": "C:\\Users\\jnux9\\.cache\\brand-identity\\fonts\\instances\\Fredoka-517e56477ffc1cde.ttf",
+    "location": {
+      "wght": 700,
+      "wdth": 100
+    },
+    "weights": [
+      700
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "IBM Plex Sans Hebrew",
+    "file": "C:\\Users\\jnux9\\.cache\\brand-identity\\fonts\\google\\ofl\\ibmplexsanshebrew\\IBMPlexSansHebrew-Regular.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400,
+      600
+    ],
+    "features": [
+      "tnum"
+    ]
+  }
+}

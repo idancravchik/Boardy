@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon id="stamp-tile" points="12,24 28,8 88,8 88,88 12,88" data-color="primary"/><circle id="stamp-hole" cx="37" cy="48" r="13" data-op="subtract"/><circle id="stamp-pin-ring" cx="68" cy="48" r="14" data-op="subtract"/><circle id="stamp-pin" cx="68" cy="48" r="9" data-color="accent"/></svg>
