@@ -47,7 +47,7 @@ static void JumpToApp(void) {
 }
 
 static void ProcessPacket(void) {
-    uint8_t *rx = USB_GetRxBuffer();
+    __xdata uint8_t *rx = USB_GetRxBuffer();
     uint8_t rx_len = USB_GetRxLen();
 
     // Ignore redundant 0xFE reset byte or stray noise shorter than 5-byte command header
@@ -61,7 +61,9 @@ static void ProcessPacket(void) {
     uint16_t addr = rx[2] | ((uint16_t)rx[3] << 8);
     uint8_t len = rx[4];
 
-    memset(reply_buf, 0, 64);
+    for (uint8_t i = 0; i < 64; i++) {
+        reply_buf[i] = 0;
+    }
     reply_buf[0] = cmd;
     reply_buf[1] = seq;
     reply_buf[2] = rx[2];

@@ -1,7 +1,6 @@
 #include "usb_cdc.h"
 #include "ch552.h"
 #include "ch552_usb.h"
-#include <string.h>
 
 #define CDC_SET_LINE_CODING        0x20
 #define CDC_GET_LINE_CODING        0x21
@@ -149,6 +148,16 @@ static const __code uint8_t Str4Desc[] = {
 static __code const uint8_t *setup_tx_ptr = 0;
 static uint16_t setup_tx_len = 0;
 
+static void Ep0_LoadChunk(uint8_t send_len) {
+    if (setup_tx_ptr) {
+        for (uint8_t i = 0; i < send_len; i++) {
+            Ep0Buffer[i] = *setup_tx_ptr++;
+        }
+    }
+    setup_tx_len -= send_len;
+    UEP0_T_LEN = send_len;
+}
+
 void USB_Init(void) {
     SAFE_MOD = 0x55;
     SAFE_MOD = 0xAA;
@@ -269,7 +278,9 @@ static void Handle_EP0_Setup(void) {
             case CDC_GET_LINE_CODING:
                 {
                     uint8_t copy_len = (length < 7) ? (uint8_t)length : 7;
-                    memcpy(Ep0Buffer, line_coding, copy_len);
+                    for (uint8_t i = 0; i < copy_len; i++) {
+                        Ep0Buffer[i] = line_coding[i];
+                    }
                     setup_tx_len = copy_len;
                 }
                 break;
@@ -284,13 +295,7 @@ static void Handle_EP0_Setup(void) {
     }
 
     uint8_t send_len = (setup_tx_len > 64) ? 64 : (uint8_t)setup_tx_len;
-    if (setup_tx_ptr && send_len > 0) {
-        memcpy(Ep0Buffer, setup_tx_ptr, send_len);
-        setup_tx_ptr += send_len;
-    }
-    setup_tx_len -= send_len;
-
-    UEP0_T_LEN = send_len;
+    Ep0_LoadChunk(send_len);
     UEP0_CTRL = bUEP_R_TOG | bUEP_T_TOG | UEP_T_RES_ACK | UEP_R_RES_ACK;
 }
 
@@ -325,12 +330,7 @@ void USB_Process(void) {
                 }
                 if (setup_tx_len > 0) {
                     uint8_t send_len = (setup_tx_len > 64) ? 64 : (uint8_t)setup_tx_len;
-                    if (setup_tx_ptr) {
-                        memcpy(Ep0Buffer, setup_tx_ptr, send_len);
-                        setup_tx_ptr += send_len;
-                    }
-                    setup_tx_len -= send_len;
-                    UEP0_T_LEN = send_len;
+                    Ep0_LoadChunk(send_len);
                     UEP0_CTRL ^= bUEP_T_TOG;
                     UEP0_CTRL = (UEP0_CTRL & ~MASK_UEP_T_RES) | UEP_T_RES_ACK;
                 } else {
@@ -340,7 +340,9 @@ void USB_Process(void) {
             } else if (token == UIS_TOKEN_OUT) {
                 if (ep0_out_req == CDC_SET_LINE_CODING) {
                     if (USB_RX_LEN >= 7) {
-                        memcpy(line_coding, Ep0Buffer, 7);
+                        for (uint8_t i = 0; i < 7; i++) {
+                            line_coding[i] = Ep0Buffer[i];
+                        }
                     }
                     ep0_out_req = 0;
                     UEP0_T_LEN = 0;
@@ -376,7 +378,7 @@ uint8_t USB_Available(void) {
     return rx_ready;
 }
 
-uint8_t *USB_GetRxBuffer(void) {
+__xdata uint8_t *USB_GetRxBuffer(void) {
     return &Ep2Buffer[0];
 }
 
@@ -390,12 +392,14 @@ void USB_ReleaseRx(void) {
     UEP2_CTRL = (UEP2_CTRL & ~MASK_UEP_R_RES) | UEP_R_RES_ACK;
 }
 
-void USB_SendPacket(const uint8_t *buf, uint8_t len) {
+void USB_SendPacket(const __xdata uint8_t *buf, uint8_t len) {
     uint16_t guard = 50000U;
     while (tx_busy && guard--) {
         USB_Process();
     }
-    memcpy(&Ep2Buffer[64], buf, len);
+    for (uint8_t i = 0; i < len; i++) {
+        Ep2Buffer[64 + i] = buf[i];
+    }
     tx_busy = 1;
     UEP2_T_LEN = len;
     UEP2_CTRL = (UEP2_CTRL & ~MASK_UEP_T_RES) | UEP_T_RES_ACK;

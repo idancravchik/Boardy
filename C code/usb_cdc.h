@@ -11,10 +11,10 @@
 void USB_Init(void);
 void USB_Process(void);
 uint8_t USB_Available(void);
-uint8_t *USB_GetRxBuffer(void);
+__xdata uint8_t *USB_GetRxBuffer(void);
 uint8_t USB_GetRxLen(void);
 void USB_ReleaseRx(void);
-void USB_SendPacket(const uint8_t *buf, uint8_t len);
+void USB_SendPacket(const __xdata uint8_t *buf, uint8_t len);
 uint8_t USB_IsTxBusy(void);
 void USB_Shutdown(void);
 
