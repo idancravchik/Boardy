@@ -85,8 +85,8 @@ public class ConsoleActivity extends AppCompatActivity {
         try {
             msg = msg + "\n";
             port.write(msg.getBytes(StandardCharsets.UTF_8), 1000);
-            tvConsole.append(msg + "\n");
             etMessage.getEditText().setText("");
+            tvConsole.append(msg);
             svConsole.post(() -> svConsole.fullScroll(View.FOCUS_DOWN));
         } catch (IOException e) {
             Toast.makeText(this, "שגיאה בשליחה", Toast.LENGTH_SHORT).show();

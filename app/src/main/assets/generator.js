@@ -112,14 +112,16 @@ cGenerator.forBlock['compare'] = function (block) {
 }
 
 cGenerator.forBlock['or'] = function (block) {
-  const part1 = cGenerator.valueToCode(block, 'VALUE1');
-  const part2 = cGenerator.valueToCode(block, 'VALUE2');
-} // לא מוכן
+  const part1 = cGenerator.valueToCode(block, 'STATMENT1', Order.LOGICAL_OR) || 'false';
+  const part2 = cGenerator.valueToCode(block, 'STATMENT2', Order.LOGICAL_OR) || 'false';
+  return [`${part1} || ${part2}`, Order.LOGICAL_OR];
+}
 
 cGenerator.forBlock['and'] = function (block) {
-  const part1 = cGenerator.valueToCode(block, 'VALUE1');
-  const part2 = cGenerator.valueToCode(block, 'VALUE2');
-} // לא מוכן
+  const part1 = cGenerator.valueToCode(block, 'STATMENT1', Order.LOGICAL_AND) || 'false';
+  const part2 = cGenerator.valueToCode(block, 'STATMENT2', Order.LOGICAL_AND) || 'false';
+  return [`${part1} && ${part2}`, Order.LOGICAL_AND];
+}
 
 cGenerator.forBlock['delay'] = function (block) {
   const delay = block.getFieldValue('delay') * 1000;

@@ -1,5 +1,5 @@
 const blocks = [
-    {
+{
   "type": "delay",
   "tooltip": "מחכה כמה שניות",
   "helpUrl": "",
@@ -218,8 +218,7 @@ const blocks = [
   "output": "Boolean",
   "colour": "#F1BF42",
   "inputsInline": true
-}
-,
+},
 {
   "type": "print",
   "tooltip": "",
