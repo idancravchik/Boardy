@@ -54,20 +54,11 @@
         app:strokeWidth="0dp"
         app:cardCornerRadius="20dp">
 
-        <ScrollView
-            android:id="@+id/svConsole"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvConsole"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="16dp">
-            <TextView
-                android:id="@+id/tvConsole"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layoutDirection="rtl"
-                android:textAlignment="viewStart"
-                tools:text="בדיקה123"
-                android:textSize="20sp"/>
-        </ScrollView>
+            android:padding="16dp"/>
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textfield.TextInputLayout
