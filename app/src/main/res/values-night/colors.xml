@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Identity Set C ("Twin Tile" / בורדי) — Dark Mode Semantic Tokens -->
+    <color name="brand_background">#0B110E</color>
+    <color name="brand_surface">#171E1A</color>
+    <color name="brand_surface_alt">#262D2A</color>
+    <color name="brand_border">#3C433F</color>
+    <color name="brand_border_strong">#6E7571</color>
+    <color name="brand_ink">#F1F4F2</color>
+    <color name="brand_text_muted">#9EA3A0</color>
+    <color name="brand_primary">#1D966A</color>
+    <color name="brand_primary_dark">#0B7D56</color>
+    <color name="brand_primary_soft">#112F22</color>
+    <color name="brand_on_primary">#0B110E</color>
+    <color name="brand_accent">#629EF8</color>
+    <color name="brand_accent_dark">#1668D6</color>
+    <color name="brand_accent_soft">#0F284C</color>
+    <color name="brand_on_accent">#0B110E</color>
+    <color name="brand_success">#3FC5AE</color>
+    <color name="brand_warning">#E59B37</color>
+    <color name="brand_warning_mid">#E59B37</color>
+    <color name="brand_danger">#FE8477</color>
+    <color name="brand_info">#43BAF5</color>
+    <color name="brand_msg_sent">#112F22</color>
+    <color name="brand_msg_received">#0F284C</color>
+    <color name="brand_nav_indicator">#112F22</color>
+</resources>

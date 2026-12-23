@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Devbox</string>
+    <string name="app_name">בורדי</string>
     <string name="register"><u>עוד לא נרשמתם?</u></string>
     <string-array name="tempSchools">
         <item>אורט חקלאי פרדס חנה</item>

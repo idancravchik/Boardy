@@ -5,10 +5,21 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background-color: #F7FAF9;
 }
 #blocklyDiv {
   width: 100%;
   height: 100%;
+}
+.blocklyMainBackground {
+  fill: #F7FAF9 !important;
+}
+.blocklyFlyoutBackground {
+  fill: #EDF0EF !important;
+  fill-opacity: 0.96 !important;
+}
+.blocklyText {
+  font-family: 'Rubik', system-ui, sans-serif;
 }
 /*חייב פסי גלילה כדי להזיז את הסביבה של הבלוקים, אז הוספתי אותם ופה פשוט הסתרתי אותם*/
 .blocklyScrollbarHorizontal, .blocklyScrollbarVertical {
@@ -18,6 +29,7 @@ body {
 
 
 /*שיהיה נוח לאצבע לגלול את התיבה*/
+
 
 
 

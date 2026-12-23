@@ -15,9 +15,9 @@
 
         <path
             android:pathData="M100 50C100 77.6142 77.6142 100 50 100C22.3858 100 0 77.6142 0 50C0 22.3858 22.3858 0 50 0C77.6142 0 100 22.3858 100 50Z"
-            android:fillColor="@color/blue_500"
+            android:fillColor="@color/brand_primary"
             android:strokeWidth="0.5"
-            android:strokeColor="@color/blue_100"/>
+            android:strokeColor="@color/brand_primary_soft"/>
         <!--זה הוי שמצטייר בסוף-->
         <group
             android:name="check_group"

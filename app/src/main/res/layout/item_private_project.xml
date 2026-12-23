@@ -18,7 +18,8 @@
         android:textAlignment="textStart"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:fontFamily="@font/google_sans"
+        android:fontFamily="@font/rubik"
+        android:textColor="@color/brand_ink"
         android:textStyle="bold"
         android:textSize="16sp"
         />
@@ -27,6 +28,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         tools:text="היה היה פעם לורם איפסום דולור סיט אמט, שהחליט שנמאס לו להיות סתם ממלא מקום באתרי אינטרנט. הוא קם בבוקר, שתה כוס קונסקטורר אדיפיסינג אלית, ויצא לטיול אלמנקום ניסי נון ניבאה הגדול. בדרך הוא פגש את קוואזי במר, מודוף זקן וחביב שמכר בלאסטיק מונופץ קליר בחצי מחיר."
+        android:fontFamily="@font/rubik"
+        android:textColor="@color/brand_text_muted"
         android:maxLines="4"
         android:ellipsize="end"
         app:layout_constraintStart_toStartOf="parent"

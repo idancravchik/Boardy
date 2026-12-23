@@ -5,9 +5,10 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ConsoleActivity"
+    android:background="@color/brand_background"
+    android:layoutDirection="rtl"
     android:padding="20dp"
-    android:layoutDirection="rtl">
+    tools:context=".ConsoleActivity">
 
     <ImageView
         android:id="@+id/btnBack"
@@ -23,9 +24,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
+        android:fontFamily="@font/rubik_display"
         android:gravity="center_vertical"
         android:text="מסוף תוכנה"
-        android:textColor="#000000"
+        android:textColor="@color/brand_ink"
         android:textSize="22sp"
         app:layout_constraintBottom_toBottomOf="@+id/btnBack"
         app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -40,25 +42,40 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/tvConnectionStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/rubik"
+        android:text="מחובר ✓"
+        android:textColor="@color/brand_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnBack" />
+
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cdConsole"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="20dp"
         android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="@color/brand_surface_alt"
+        app:cardCornerRadius="20dp"
+        app:layout_constraintBottom_toTopOf="@id/etMessage"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnConnect"
-        app:layout_constraintBottom_toTopOf="@id/etMessage"
-        app:cardBackgroundColor="@color/gray_200"
-        app:strokeWidth="0dp"
-        app:cardCornerRadius="20dp">
+        app:strokeColor="@color/brand_border"
+        app:strokeWidth="1dp">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvConsole"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="16dp"/>
+            android:padding="16dp" />
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -66,43 +83,43 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
-        app:boxBackgroundColor="#FFFFFF"
+        app:boxBackgroundColor="@color/brand_surface"
         app:boxBackgroundMode="outline"
         app:boxCornerRadiusBottomEnd="28dp"
         app:boxCornerRadiusBottomStart="28dp"
         app:boxCornerRadiusTopEnd="28dp"
         app:boxCornerRadiusTopStart="28dp"
-        app:boxStrokeColor="#B0BEC5"
+        app:boxStrokeColor="@color/brand_border_strong"
         app:boxStrokeWidth="1dp"
         app:hintEnabled="false"
-        app:layout_constraintTop_toBottomOf="@id/cdConsole"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btnSend"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cdConsole">
 
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:hint="כתבו הודעה ללוח..."
             android:inputType="text"
             android:maxLines="1"
             android:paddingHorizontal="20dp"
-            android:paddingVertical="12dp" />
+            android:paddingVertical="12dp"
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <ImageView
         android:id="@+id/btnSend"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
         android:clickable="true"
         android:focusable="true"
         android:src="@drawable/ic_send_message"
-        android:layout_marginStart="8dp"
-        app:layout_constraintStart_toEndOf="@id/etMessage"
+        app:layout_constraintBottom_toBottomOf="@id/etMessage"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etMessage"
-        app:layout_constraintBottom_toBottomOf="@id/etMessage" />
-
-
+        app:layout_constraintStart_toEndOf="@id/etMessage"
+        app:layout_constraintTop_toTopOf="@id/etMessage" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

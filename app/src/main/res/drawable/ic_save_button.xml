@@ -5,12 +5,12 @@
     android:viewportHeight="40">
   <path
       android:pathData="M20,0.5L21,0.5A19.5,19.5 0,0 1,40.5 20L40.5,20A19.5,19.5 0,0 1,21 39.5L20,39.5A19.5,19.5 0,0 1,0.5 20L0.5,20A19.5,19.5 0,0 1,20 0.5z"
-      android:fillColor="#F1BF42"/>
+      android:fillColor="@color/brand_warning_mid"/>
   <path
       android:strokeWidth="1"
       android:pathData="M20,0.5L21,0.5A19.5,19.5 0,0 1,40.5 20L40.5,20A19.5,19.5 0,0 1,21 39.5L20,39.5A19.5,19.5 0,0 1,0.5 20L0.5,20A19.5,19.5 0,0 1,20 0.5z"
       android:fillColor="#00000000"
-      android:strokeColor="#F6D788"/>
+      android:strokeColor="@color/brand_warning_300"/>
   <group>
     <clip-path
         android:pathData="M8.5,8h24v24h-24z"/>

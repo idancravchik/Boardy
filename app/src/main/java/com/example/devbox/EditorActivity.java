@@ -235,8 +235,6 @@ public class EditorActivity extends AppCompatActivity {
             Toast.makeText(this, "הפרויקט שלך נוצר בהצלחה!", Toast.LENGTH_SHORT).show();
             dSettings.dismiss();
             loadProject();
-            //טוענים בלוק בסיס
-            webView.evaluateJavascript("(() => { const b = ws.newBlock('start'); b.setDeletable(false); b.initSvg(); b.render(); b.moveBy(150, 50); })();", null);
         }).addOnFailureListener(e -> {
             btnSaveSettings.setEnabled(true);
             Toast.makeText(this, "שגיאה ביצירת הפרויקט", Toast.LENGTH_SHORT).show();

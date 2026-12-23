@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/brand_background"
     android:layoutDirection="rtl">
 
     <ImageView
@@ -24,9 +25,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="30dp"
         android:layout_marginRight="4dp"
+        android:fontFamily="@font/rubik_display"
         android:gravity="center_vertical"
         android:text="הפרויקטים שלי"
-        android:textColor="#000000"
+        android:textColor="@color/brand_ink"
         android:textSize="22sp"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -38,13 +40,13 @@
         android:layout_height="wrap_content"
         android:paddingRight="16dp"
         android:layout_marginTop="8dp"
-        app:boxBackgroundColor="#FFFFFF"
+        app:boxBackgroundColor="@color/brand_surface"
         app:boxBackgroundMode="outline"
         app:boxCornerRadiusBottomEnd="28dp"
         app:boxCornerRadiusBottomStart="28dp"
         app:boxCornerRadiusTopEnd="28dp"
         app:boxCornerRadiusTopStart="28dp"
-        app:boxStrokeColor="#B0BEC5"
+        app:boxStrokeColor="@color/brand_border_strong"
         app:boxStrokeWidth="1dp"
         app:hintEnabled="false"
         app:endIconMode="clear_text"
@@ -56,12 +58,14 @@
             android:id="@+id/etSearchbox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:hint="חיפוש פרויקטים..."
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
             android:paddingHorizontal="20dp"
-            android:paddingVertical="12dp" />
+            android:paddingVertical="12dp"
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <ImageView
@@ -82,8 +86,10 @@
         android:id="@+id/tvInstructions"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/rubik"
         android:gravity="center_vertical"
         android:text="לחץ על פרויקט כדי לערוך או להעלות אותו"
+        android:textColor="@color/brand_text_muted"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

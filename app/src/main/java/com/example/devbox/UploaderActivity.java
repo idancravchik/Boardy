@@ -39,6 +39,7 @@ public class UploaderActivity extends AppCompatActivity {
     private DepthButton btnHome;
     private DepthButton btnConsole;
     private TextView tvUpload;
+    private TextView tvUploadHint;
     private TextView tvProjectName;
     private TextView tvLoaderText;
     private TextView tvUploadCompleted;
@@ -71,6 +72,7 @@ public class UploaderActivity extends AppCompatActivity {
 
         vfUploader = findViewById(R.id.vfUploader);
         tvUpload = findViewById(R.id.tvUpload);
+        tvUploadHint = findViewById(R.id.tvUploadHint);
         tvProjectName = findViewById(R.id.tvProjectName);
         tvLoaderText = findViewById(R.id.tvLoaderText);
         tvUploadCompleted = findViewById(R.id.tvUploadCompleted);
@@ -121,9 +123,7 @@ public class UploaderActivity extends AppCompatActivity {
             }
         });
         // חזרה לעמוד קודם
-        btnBack.setOnClickListener(v -> {
-            startActivity(new Intent(UploaderActivity.this, MainActivity.class));
-        });
+        btnBack.setOnClickListener(v -> finish());
         //חזרה למסך הבית
         btnHome.setOnClickListener(view -> {
             startActivity(new Intent(UploaderActivity.this, MainActivity.class));
@@ -136,6 +136,7 @@ public class UploaderActivity extends AppCompatActivity {
         //העלאת הקוד בסוף הכפתור
         btnUpload.setOnUploadTriggerListener(() -> {
             tvUpload.setText("מעלה...");
+            tvUploadHint.setText("צורב קוד ללוח, אל תנתקו את הכבל...");
             flashBoard(); //העלאת הקוד!!!
         });
         //-----------------------------------------
@@ -185,7 +186,8 @@ public class UploaderActivity extends AppCompatActivity {
                 Log.e("UPLOADER", "Flash error", error);
                 Toast.makeText(UploaderActivity.this, "שגיאה בצריבה: " + error.getMessage(), Toast.LENGTH_LONG).show();
                 btnUpload.reset();
-                tvUpload.setText("לחץ כדי להעלות");
+                tvUpload.setText("לחצו והחזיקו להעלאה");
+                tvUploadHint.setText("החזיקו את האצבע עד שהטבעת תתמלא");
                 updateProcess(UploaderState.CONNECTION_COMPILATION);
             }
         });
@@ -200,6 +202,10 @@ public class UploaderActivity extends AppCompatActivity {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
                 Log.e("UPLOADER", "request failed", e);
+                runOnUiThread(() -> {
+                    tvLoaderText.setText("שגיאה בהכנת הקוד, נסו לחבר מחדש");
+                    Toast.makeText(UploaderActivity.this, "שגיאה בהכנת הקוד — בדקו חיבור לאינטרנט ונסו שוב", Toast.LENGTH_LONG).show();
+                });
             }
 
             @Override
@@ -217,6 +223,10 @@ public class UploaderActivity extends AppCompatActivity {
                     if (response.body() != null) {
                         Log.e("Uploader", "request error: " + response.body().string());
                     }
+                    runOnUiThread(() -> {
+                        tvLoaderText.setText("שגיאה בהכנת הקוד, נסו לחבר מחדש");
+                        Toast.makeText(UploaderActivity.this, "שגיאה בהכנת הקוד — בדקו חיבור לאינטרנט ונסו שוב", Toast.LENGTH_LONG).show();
+                    });
                 }
             }
         });

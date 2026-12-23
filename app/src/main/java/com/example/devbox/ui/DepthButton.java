@@ -61,11 +61,11 @@ public class DepthButton extends FrameLayout {
 
         // Default values
         int faceColor = Color.WHITE;
-        int shadowColor = Color.parseColor("#4A7CED"); // Blue
+        int shadowColor = Color.parseColor("#0B7D56"); // Pine Studio
         cornerRadius = 14f * density;
         depth = 6f * density;
         String buttonText = "";
-        int textColor = Color.parseColor("#202124");
+        int textColor = Color.parseColor("#171E1A");
         float textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 18, metrics);
         int fontResId = 0;
         int textStyle = Typeface.BOLD; // Default to bold
@@ -182,18 +182,17 @@ public class DepthButton extends FrameLayout {
                 break;
         }
 
-        if (fontResId != 0) {
-            try {
-                Typeface tf = ResourcesCompat.getFont(context, fontResId);
-                if (tf != null) {
-                    faceButton.setTypeface(tf, typefaceStyle);
-                } else {
-                    faceButton.setTypeface(faceButton.getTypeface(), typefaceStyle);
-                }
-            } catch (Exception ignored) {
+        if (fontResId == 0) {
+            fontResId = R.font.rubik;
+        }
+        try {
+            Typeface tf = ResourcesCompat.getFont(context, fontResId);
+            if (tf != null) {
+                faceButton.setTypeface(tf, typefaceStyle);
+            } else {
                 faceButton.setTypeface(faceButton.getTypeface(), typefaceStyle);
             }
-        } else {
+        } catch (Exception ignored) {
             faceButton.setTypeface(faceButton.getTypeface(), typefaceStyle);
         }
 

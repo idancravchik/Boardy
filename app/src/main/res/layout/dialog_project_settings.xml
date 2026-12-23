@@ -1,57 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/brand_surface"
+    android:layoutDirection="rtl"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:layoutDirection="rtl">
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/rubik_display"
+        android:gravity="start"
         android:text="הגדרות פרויקט"
+        android:textColor="@color/brand_ink"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:gravity="start"
-        android:layout_marginBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/etProjectName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:hint="שם הפרויקט"
+        app:boxStrokeColor="@color/brand_primary"
+        app:hintTextColor="@color/brand_primary"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:boxStrokeColor="@color/blue_500">
+        app:layout_constraintTop_toBottomOf="@id/tvTitle">
 
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/etDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:hint="תיאור: מה אתם בונים?"
+        app:boxStrokeColor="@color/brand_primary"
         app:counterEnabled="true"
         app:counterMaxLength="200"
-        app:boxStrokeColor="@color/blue_500"
+        app:hintTextColor="@color/brand_primary"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etProjectName">
 
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:gravity="top|start"
             android:inputType="textMultiLine"
             android:maxLength="200"
             android:maxLines="4"
-            android:minLines="3" />
+            android:minLines="3"
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.materialswitch.MaterialSwitch
@@ -59,27 +71,32 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="אנשים אחרים יכולים לצפות בפרויקט?"
         android:checked="false"
+        android:fontFamily="@font/rubik"
+        android:text="אנשים אחרים יכולים לצפות בפרויקט?"
+        android:textColor="@color/brand_ink"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etDescription" />
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/dmSensor1"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:hint="בחר חיישן 1"
-        app:boxStrokeColor="@color/green_500"
-        app:hintTextColor="@color/green_500"
+        app:boxStrokeColor="@color/brand_accent"
+        app:hintTextColor="@color/brand_accent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/swPublic">
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:inputType="none"
-            app:simpleItems="@array/sensors"/>
+            android:textColor="@color/brand_ink"
+            app:simpleItems="@array/sensors" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -87,18 +104,20 @@
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:hint="בחר חיישן 2"
-        app:boxStrokeColor="@color/green_500"
-        app:hintTextColor="@color/green_500"
+        app:boxStrokeColor="@color/brand_accent"
+        app:hintTextColor="@color/brand_accent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dmSensor1">
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:inputType="none"
-            app:simpleItems="@array/sensors"/>
+            android:textColor="@color/brand_ink"
+            app:simpleItems="@array/sensors" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <Button
@@ -106,10 +125,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:backgroundTint="@color/brand_primary"
+        android:fontFamily="@font/rubik"
         android:text="שמור"
-        android:backgroundTint="@color/blue_500"
-        android:textColor="@color/white_1000"
+        android:textColor="@color/brand_on_primary"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dmSensor2"/>
+        app:layout_constraintTop_toBottomOf="@id/dmSensor2" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

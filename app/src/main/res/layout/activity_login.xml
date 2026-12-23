@@ -5,44 +5,58 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="48dp"
+    android:background="@color/brand_background"
+    android:layoutDirection="rtl"
+    android:padding="40dp"
     tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="184dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="64dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_boardy_logo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="128dp"
-        android:fontFamily="@font/reisinger_michal"
+        android:layout_marginTop="24dp"
+        android:fontFamily="@font/rubik_display"
         android:gravity="center"
-        android:rotation="5"
-        android:text="מוכן להתחיל ליצור?"
-        android:textSize="48sp"
+        android:text="מוכנים להתחיל ליצור?"
+        android:textColor="@color/brand_ink"
+        android:textSize="36sp"
         android:textStyle="bold"
-        android:textColor="@color/gray_900"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        />
+        app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/etEmail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="40dp"
+        android:hint="אימייל"
         android:minHeight="48dp"
-        app:boxStrokeColor="@color/blue_500"
+        app:boxBackgroundColor="@color/brand_surface"
+        app:boxStrokeColor="@color/brand_primary"
+        app:hintEnabled="true"
+        app:hintTextColor="@color/brand_text_muted"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:hintEnabled="true"
-        android:hint="אימייל"
-        app:hintTextColor="@color/gray_900"
         app:layout_constraintTop_toBottomOf="@+id/tvTitle">
+
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:inputType="textEmailAddress"
-            />
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -50,53 +64,58 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:hint="סיסמא"
         android:minHeight="48dp"
-        app:boxStrokeColor="@color/blue_500"
+        app:boxBackgroundColor="@color/brand_surface"
+        app:boxStrokeColor="@color/brand_primary"
+        app:endIconMode="password_toggle"
+        app:hintEnabled="true"
+        app:hintTextColor="@color/brand_text_muted"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:hintEnabled="true"
-        android:hint="סיסמא"
-        app:hintTextColor="@color/gray_900"
-        app:endIconMode="password_toggle"
         app:layout_constraintTop_toBottomOf="@+id/etEmail">
+
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
             android:inputType="textPassword"
-            />
+            android:textColor="@color/brand_ink" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.example.devbox.ui.DepthButton
         android:id="@+id/btnLogin"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="36dp"
         android:layout_marginTop="32dp"
-        android:layout_marginHorizontal="48dp"
+        android:fontFamily="@font/rubik"
         android:text="התחבר"
-        android:textColor="@color/gray_900"
+        android:textColor="@color/brand_on_primary"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:fontFamily="@font/google_sans"
-        app:db_faceColor="@color/white_1000"
-        app:db_shadowColor="@color/blue_500"
-        app:db_strokeColor="@color/blue_500"
-        app:db_strokeWidth="2dp"
         app:db_cornerRadius="14dp"
         app:db_depth="6dp"
-        app:layout_constraintStart_toStartOf="parent"
+        app:db_faceColor="@color/brand_primary"
+        app:db_shadowColor="@color/brand_primary_dark"
+        app:db_strokeColor="@color/brand_primary_dark"
+        app:db_strokeWidth="2dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etPassword" />
 
     <TextView
         android:id="@+id/tvToRegister"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="48dp"
+        android:layout_marginBottom="40dp"
         android:clickable="true"
-        android:fontFamily="@font/google_sans"
+        android:focusable="true"
+        android:fontFamily="@font/rubik"
         android:text="@string/register"
         android:textAlignment="center"
-        android:textColor="@color/gray_900"
+        android:textColor="@color/brand_primary"
+        android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

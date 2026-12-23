@@ -42,6 +42,7 @@ public class ConsoleActivity extends AppCompatActivity {
     private ImageView btnConnect;
     private ImageView btnSend;
     private ImageView btnBack;
+    private TextView tvConnectionStatus;
     private RecyclerView rvConsole;
     private ConsoleAdapter adapter;
     private ArrayList<ConsoleMessage> messages = new ArrayList<>();
@@ -65,6 +66,7 @@ public class ConsoleActivity extends AppCompatActivity {
         btnConnect = findViewById(R.id.btnConnect);
         btnSend = findViewById(R.id.btnSend);
         btnBack = findViewById(R.id.btnBack);
+        tvConnectionStatus = findViewById(R.id.tvConnectionStatus);
         rvConsole = findViewById(R.id.rvConsole);
         etMessage = findViewById(R.id.etMessage);
         usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
@@ -152,6 +154,7 @@ public class ConsoleActivity extends AppCompatActivity {
             port.setDTR(true); // data terminal ready - אומר ללוח שאנחנו מוכנים לקבל מידע והוא יכול להתחיל לדבר
             isConnected = true;
             btnConnect.setVisibility(TextView.INVISIBLE);
+            tvConnectionStatus.setVisibility(View.VISIBLE);
             Toast.makeText(ConsoleActivity.this,"מחובר!", Toast.LENGTH_SHORT).show();
 
 
@@ -202,6 +205,7 @@ public class ConsoleActivity extends AppCompatActivity {
             port = null;
         }
         btnConnect.setVisibility(View.VISIBLE);
+        tvConnectionStatus.setVisibility(View.GONE);
     }
 
     @Override

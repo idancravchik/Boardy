@@ -1,0 +1,16 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.flashingservice" >
+4
+5    <uses-sdk android:minSdkVersion="21" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-feature
+7-->/home/antigravity/idancravchik/Boardy/FlashingService/src/main/AndroidManifest.xml:3:5-86
+8        android:name="android.hardware.usb.host"
+8-->/home/antigravity/idancravchik/Boardy/FlashingService/src/main/AndroidManifest.xml:3:19-59
+9        android:required="true" />
+9-->/home/antigravity/idancravchik/Boardy/FlashingService/src/main/AndroidManifest.xml:3:60-83
+10
+11</manifest>

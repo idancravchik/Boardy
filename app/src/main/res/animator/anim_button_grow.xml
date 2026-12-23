@@ -3,14 +3,14 @@
     <!--האנימציה הזאת שייכת לשלב הראשון של הכפתור העלאה כדי להגדיל את הכפתור-->
     <objectAnimator
         android:propertyName="scaleX"
-        android:duration="4500"
+        android:duration="2500"
         android:valueFrom="0.95"
         android:valueTo="1.0"
         android:valueType="floatType" />
 
     <objectAnimator
         android:propertyName="scaleY"
-        android:duration="3000"
+        android:duration="2500"
         android:valueFrom="0.95"
         android:valueTo="1.0"
         android:valueType="floatType" />

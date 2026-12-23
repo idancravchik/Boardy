@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/brand_background"
     tools:context=".ProjectsActivity">
 
     <androidx.fragment.app.FragmentContainerView
@@ -24,9 +25,9 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:backgroundTint="#146678"
+        app:backgroundTint="@color/brand_primary"
         app:itemActiveIndicatorStyle="@style/ActiveIndicator"
-        app:itemTextColor="@color/white_1000"
-        app:itemIconTint="@color/white_1000" />
+        app:itemTextColor="@color/brand_on_primary"
+        app:itemIconTint="@color/brand_on_primary" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

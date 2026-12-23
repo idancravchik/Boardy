@@ -16,7 +16,7 @@ const ws = Blockly.inject(blocklyDiv, {
     grid: {
             spacing: 20,
             length: 3,
-            colour: '#ccc',
+            colour: '#D3DAD8',
             snap: true
           },
     move: {
