@@ -1,9 +1,0 @@
-com.flashingservice.FlashingService-pngs-0 /home/antigravity/idancravchik/Boardy/FlashingService/build/generated/res/pngs/debug
-com.flashingservice.FlashingService-updated_navigation_xml-1 /home/antigravity/idancravchik/Boardy/FlashingService/build/generated/updated_navigation_xml/debug
-com.flashingservice.FlashingService-mergeDebugResources-2 /home/antigravity/idancravchik/Boardy/FlashingService/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-com.flashingservice.FlashingService-mergeDebugResources-3 /home/antigravity/idancravchik/Boardy/FlashingService/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-com.flashingservice.FlashingService-debug-4 /home/antigravity/idancravchik/Boardy/FlashingService/build/intermediates/merged_res/debug/mergeDebugResources
-com.flashingservice.FlashingService-debug-5 /home/antigravity/idancravchik/Boardy/FlashingService/build/intermediates/packaged_res/debug/packageDebugResources
-com.flashingservice.FlashingService-debug-6 /home/antigravity/idancravchik/Boardy/FlashingService/src/debug/res
-com.flashingservice.FlashingService-main-7 /home/antigravity/idancravchik/Boardy/FlashingService/src/main/res
-gradleHome-0 /home/antigravity/.gradle

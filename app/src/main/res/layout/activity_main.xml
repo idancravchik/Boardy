@@ -7,31 +7,23 @@
     android:background="@color/brand_background"
     android:layoutDirection="rtl">
 
-    <ImageView
-        android:id="@+id/ivBrandLogo"
-        android:layout_width="160dp"
-        android:layout_height="44dp"
-        android:layout_marginTop="120dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/ic_boardy_logo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/textView2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="200dp"
         android:fontFamily="@font/rubik_display"
         android:text="מוכנים להתחיל ליצור?"
         android:textAlignment="center"
         android:textColor="@color/brand_ink"
         android:textSize="34sp"
         android:textStyle="bold"
+        android:rotation="7"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivBrandLogo" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.example.devbox.ui.DepthButton
         android:id="@+id/btnToConsole"
@@ -46,8 +38,8 @@
         app:db_cornerRadius="14dp"
         app:db_depth="6dp"
         app:db_faceColor="@color/brand_surface"
-        app:db_shadowColor="@color/brand_primary"
-        app:db_strokeColor="@color/brand_primary"
+        app:db_shadowColor="@color/brand_accent"
+        app:db_strokeColor="@color/brand_accent"
         app:db_strokeWidth="2dp"
         app:layout_constraintEnd_toEndOf="@+id/btnMyProjectsPublicProjects"
         app:layout_constraintStart_toStartOf="@+id/btnMyProjectsPublicProjects"
@@ -99,15 +91,15 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/rubik"
-        android:text="לוחות בקרה ודאשבורדים (בקרוב)"
-        android:textColor="@color/brand_text_muted"
+        android:text="לוחות בקרה ודאשבורדים"
+        android:textColor="@color/brand_ink"
         android:textSize="18sp"
         android:textStyle="bold"
         app:db_cornerRadius="14dp"
         app:db_depth="6dp"
-        app:db_faceColor="@color/brand_surface_alt"
-        app:db_shadowColor="@color/brand_border_strong"
-        app:db_strokeColor="@color/brand_border_strong"
+        app:db_faceColor="@color/brand_surface"
+        app:db_shadowColor="@color/brand_accent"
+        app:db_strokeColor="@color/brand_accent"
         app:db_strokeWidth="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

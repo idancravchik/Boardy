@@ -12,35 +12,21 @@
 
     <ImageView
         android:id="@+id/ivLogo"
-        android:layout_width="184dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="64dp"
-        android:contentDescription="@string/app_name"
+        android:layout_width="204dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="120dp"
         android:src="@drawable/ic_boardy_logo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:fontFamily="@font/rubik_display"
-        android:gravity="center"
-        android:text="מוכנים להתחיל ליצור?"
-        android:textColor="@color/brand_ink"
-        android:textSize="36sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivLogo" />
+
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/etEmail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="60dp"
         android:hint="אימייל"
         android:minHeight="48dp"
         app:boxBackgroundColor="@color/brand_surface"
@@ -49,7 +35,7 @@
         app:hintTextColor="@color/brand_text_muted"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle">
+        app:layout_constraintTop_toBottomOf="@+id/ivLogo">
 
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
@@ -110,11 +96,10 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="40dp"
         android:clickable="true"
-        android:focusable="true"
         android:fontFamily="@font/rubik"
         android:text="@string/register"
         android:textAlignment="center"
-        android:textColor="@color/brand_primary"
+        android:textColor="@color/brand_ink"
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
