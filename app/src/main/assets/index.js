@@ -1,5 +1,3 @@
-
-// Register blocks from JSON
 Blockly.common.defineBlocksWithJsonArray(blocks);
 
 // זה ההגדרות של הסביבת בלוקלי ואיך זזים בה
@@ -8,15 +6,13 @@ const ws = Blockly.inject(blocklyDiv, {
     toolbox,
     rtl: true,
     renderer: 'zelos',
-//    horizontalLayout: true,
-//    toolboxPosition: 'end',
     horizontalLayout: true,
     toolboxPosition: 'end',
     trashcan: true,
     grid: {
             spacing: 20,
             length: 3,
-            colour: '#D3DAD8',
+            colour: '#ccc',
             snap: true
           },
     move: {
@@ -26,6 +22,9 @@ const ws = Blockly.inject(blocklyDiv, {
       },
       drag: true,
       wheel: false
+    },
+    zoom: {
+    startScale: 0.75
     }
  });
 

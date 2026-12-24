@@ -204,7 +204,6 @@ public class UploaderActivity extends AppCompatActivity {
                 Log.e("UPLOADER", "request failed", e);
                 runOnUiThread(() -> {
                     tvLoaderText.setText("שגיאה בהכנת הקוד, נסו לחבר מחדש");
-                    Toast.makeText(UploaderActivity.this, "שגיאה בהכנת הקוד — בדקו חיבור לאינטרנט ונסו שוב", Toast.LENGTH_LONG).show();
                 });
             }
 
@@ -225,7 +224,6 @@ public class UploaderActivity extends AppCompatActivity {
                     }
                     runOnUiThread(() -> {
                         tvLoaderText.setText("שגיאה בהכנת הקוד, נסו לחבר מחדש");
-                        Toast.makeText(UploaderActivity.this, "שגיאה בהכנת הקוד — בדקו חיבור לאינטרנט ונסו שוב", Toast.LENGTH_LONG).show();
                     });
                 }
             }

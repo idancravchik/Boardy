@@ -17,7 +17,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#CF8925"
+  "colour": "#F1BF42"
 },
 {
   "type": "compare",
@@ -68,7 +68,7 @@ const blocks = [
     }
   ],
   "output": "Boolean",
-  "colour": "#CF8925"
+  "colour": "#F1BF42"
 },
 {
   "type": "text",
@@ -87,7 +87,7 @@ const blocks = [
     }
   ],
   "output": "String",
-  "colour": "#CF8925"
+  "colour": "#F1BF42"
 },
 {
   "type": "if_then",
@@ -107,7 +107,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#1668D6"
+  "colour": "#5383EC"
 },
 {
   "type": "if_then_else",
@@ -131,7 +131,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#1668D6"
+  "colour": "#5383EC"
 },
 {
   "type": "for_loop",
@@ -155,7 +155,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#1668D6"
+  "colour": "#5383EC"
 },
 {
   "type": "while_loop",
@@ -175,7 +175,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#1668D6"
+  "colour": "#5383EC"
 },
 {
   "type": "or",
@@ -195,7 +195,7 @@ const blocks = [
     }
   ],
   "output": "Boolean",
-  "colour": "#CF8925",
+  "colour": "#F1BF42",
   "inputsInline": true
 },
 {
@@ -216,7 +216,7 @@ const blocks = [
     }
   ],
   "output": "Boolean",
-  "colour": "#CF8925",
+  "colour": "#F1BF42",
   "inputsInline": true
 },
 {
@@ -234,7 +234,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#0B7D56",
+  "colour": "#58A65C",
   "inputsInline": true
 },
 {
@@ -257,7 +257,7 @@ const blocks = [
     }
   ],
   "output": "String",
-  "colour": "#CF8925",
+  "colour": "#F1BF42",
   "inputsInline": true
 },
 {
@@ -272,7 +272,7 @@ const blocks = [
     }
   ],
   "output": "String",
-  "colour": "#0B7D56",
+  "colour": "#58A65C",
   "inputsInline": true
 },
 {
@@ -287,7 +287,7 @@ const blocks = [
     }
   ],
   "output": "Boolean",
-  "colour": "#0B7D56",
+  "colour": "#58A65C",
   "inputsInline": true
 },
 {
@@ -307,7 +307,7 @@ const blocks = [
     ],
     "inputsInline": true,
     "output": "Boolean",
-    "colour": "#CF8925",
+    "colour": "#F1BF42",
     "tooltip": "בודק האם שני טקסטים זהים",
     "helpUrl": ""
 },
@@ -338,7 +338,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#087868",
+  "colour": "#14B8A6",
   "inputsInline": true
 },
 {
@@ -354,7 +354,7 @@ const blocks = [
   ],
   "previousStatement": null,
   "nextStatement": null,
-  "colour": "#087868",
+  "colour": "#14B8A6",
   "inputsInline": true
 },
 {
@@ -369,7 +369,7 @@ const blocks = [
     }
   ],
   "output": "Number",
-  "colour": "#6D3FD1",
+  "colour": "#7C3AED",
   "inputsInline": true
 },
 {
@@ -384,7 +384,7 @@ const blocks = [
     }
   ],
   "output": "Number",
-  "colour": "#6D3FD1",
+  "colour": "#7C3AED",
   "inputsInline": true
 },
 {
@@ -413,7 +413,7 @@ const blocks = [
     }
   ],
   "output": "Boolean",
-  "colour": "#6D3FD1",
+  "colour": "#7C3AED",
   "inputsInline": true
 }
 ]

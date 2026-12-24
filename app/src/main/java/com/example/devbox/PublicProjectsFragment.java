@@ -192,7 +192,7 @@ public class PublicProjectsFragment extends Fragment {
 
             holder.itemView.setOnClickListener(v -> {
                 String clickedProjectId = project.getId();
-                Intent intent = new Intent(requireContext(), EditorActivity.class);
+                Intent intent = new Intent(requireContext(), ProjectPageActivity.class);
                 intent.putExtra("projectId", clickedProjectId);
                 startActivity(intent);
             });
