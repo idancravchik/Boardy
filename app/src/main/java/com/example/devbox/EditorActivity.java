@@ -358,20 +358,17 @@ public class EditorActivity extends AppCompatActivity {
 
 }
     private void saveProject(boolean exitAfterSave) {
-        webView.evaluateJavascript("Blockly.serialization.workspaces.save(ws);", new ValueCallback<String>() {
-            @Override
-            public void onReceiveValue(String value) {
-                //מעדכן את הפיירבייס עם הבלוקים החדשים
-                currentProject.setBlocksData(value);
-                db.collection("projects").document(currentProject.getId()).set(currentProject).addOnSuccessListener(unused -> {
-                    Toast.makeText(EditorActivity.this, "הפרויקט נשמר בהצלחה!", Toast.LENGTH_SHORT).show();
-                    mp.start();
-                    if (exitAfterSave) {
-                        finish();
-                    }
-                });
+        webView.evaluateJavascript("Blockly.serialization.workspaces.save(ws);", value -> {
+            //מעדכן את הפיירבייס עם הבלוקים החדשים
+            currentProject.setBlocksData(value);
+            db.collection("projects").document(currentProject.getId()).set(currentProject).addOnSuccessListener(unused -> {
+                Toast.makeText(EditorActivity.this, "הפרויקט נשמר בהצלחה!", Toast.LENGTH_SHORT).show();
+                mp.start();
+                if (exitAfterSave) {
+                    finish();
+                }
+            });
 
-            }
         });
     }
 }

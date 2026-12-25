@@ -17,7 +17,7 @@
         app:layout_constraintTop_toTopOf="parent" />
     <TextView
         android:layout_marginStart="8dp"
-        android:id="@+id/tvTitle"
+        android:id="@+id/tvProjectName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/wvPreview"
@@ -28,7 +28,17 @@
         android:padding="0dp"/>
     <TextView
         android:layout_marginStart="8dp"
-        android:id="@+id/tvAvatarInitial"
+        android:id="@+id/tvDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/tvProjectName"
+        android:fontFamily="@font/rubik"
+        android:textAlignment="textStart"
+        android:textColor="@color/brand_text_muted"
+        tools:text="היה היה פעם לורם איפסום דולור סיט אמט, שהחליט שנמאס לו להיות סתם ממלא מקום באתרי אינטרנט. הוא קם בבוקר, שתה כוס קונסקטורר אדיפיסינג אלית, ויצא לטיול אלמנקום ניסי נון ניבאה הגדול. בדרך הוא פגש את קוואזי במר, מודוף זקן וחביב שמכר בלאסטיק מונופץ קליר בחצי מחיר." />
+    <TextView
+        android:layout_marginStart="8dp"
+        android:id="@+id/tvAvatar"
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:layout_marginTop="8dp"
@@ -40,7 +50,7 @@
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintTop_toBottomOf="@id/tvDescription"
         tools:backgroundTint="#1976D2"
         tools:text="ע" />
     <TextView
@@ -57,12 +67,12 @@
         android:textSize="13sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/tvCreatorSchool"
-        app:layout_constraintStart_toEndOf="@id/tvAvatarInitial"
-        app:layout_constraintTop_toTopOf="@id/tvAvatarInitial"
+        app:layout_constraintEnd_toStartOf="@id/tvCreatedAt"
+        app:layout_constraintStart_toEndOf="@id/tvAvatar"
+        app:layout_constraintTop_toTopOf="@id/tvAvatar"
         app:layout_constraintVertical_chainStyle="packed"
         tools:text="ישראל ישראלי" />
 
-    <!-- בית הספר של היוצר -->
     <TextView
         android:id="@+id/tvCreatorSchool"
         android:layout_width="0dp"
@@ -75,10 +85,27 @@
         android:textAlignment="textStart"
         android:textColor="@color/brand_text_muted"
         android:textSize="11sp"
-        app:layout_constraintBottom_toBottomOf="@id/tvAvatarInitial"
-        app:layout_constraintStart_toEndOf="@id/tvAvatarInitial"
+        app:layout_constraintBottom_toBottomOf="@id/tvAvatar"
+        app:layout_constraintEnd_toStartOf="@id/tvCreatedAt"
+        app:layout_constraintStart_toEndOf="@id/tvAvatar"
         app:layout_constraintTop_toBottomOf="@id/tvCreatorName"
         tools:text="תיכון דוגמה" />
+
+    <TextView
+        android:id="@+id/tvCreatedAt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/rubik"
+        android:maxLines="1"
+        android:textAlignment="textStart"
+        android:textColor="@color/brand_text_muted"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvAvatar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvAvatar"
+        tools:text="נוצר ב: 01/01/2025" />
 
     <com.example.devbox.ui.DepthButton
         android:id="@+id/btnUploadPublic"
@@ -100,7 +127,7 @@
         app:db_strokeWidth="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/btnDuplicate"
-        app:layout_constraintTop_toBottomOf="@id/tvAvatarInitial" />
+        app:layout_constraintTop_toBottomOf="@id/tvAvatar" />
 
     <com.example.devbox.ui.DepthButton
         android:id="@+id/btnDuplicate"
@@ -122,7 +149,7 @@
         app:db_strokeWidth="2dp"
         app:layout_constraintEnd_toStartOf="@id/btnUploadPublic"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvAvatarInitial" />
+        app:layout_constraintTop_toBottomOf="@id/tvAvatar" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

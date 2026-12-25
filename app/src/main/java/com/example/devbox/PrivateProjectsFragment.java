@@ -118,6 +118,16 @@ public class PrivateProjectsFragment extends Fragment {
 
         public PrivateProjectsAdapter(ArrayList<Project> projectsList) {
             this.projectsList = projectsList;
+            sortProjects();
+        }
+
+        private void sortProjects() {
+            if (this.projectsList != null) {
+                this.projectsList.sort((p1, p2) -> Long.compare(
+                        Math.max(p2.getUpdatedAt(), p2.getCreatedAt()),
+                        Math.max(p1.getUpdatedAt(), p1.getCreatedAt())
+                ));
+            }
         }
 
         @NonNull
@@ -159,6 +169,7 @@ public class PrivateProjectsFragment extends Fragment {
 
         public void updateList(ArrayList<Project> newProjectsList) {
             this.projectsList = newProjectsList;
+            sortProjects();
             notifyDataSetChanged();
         }
 
