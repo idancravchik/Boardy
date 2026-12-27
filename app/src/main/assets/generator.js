@@ -21,6 +21,15 @@ const Order = {
   ASSIGNMENT: 16,
   NONE: 99
 };
+
+// סדר הפינים בפורט: גראונד, מתח, פין 1, פין 2
+const PORTS_PINS = {
+  port1: {pin1: 15, pin2: 17},
+  port2: {pin1: 14, pin2: 16}
+}
+
+let selectedPorts = {port1: '', port2: ''}; //מילון החיישנים שמחוברים לכל פורט
+
 cGenerator.init = function(workspace) { // איפוס ויצירת משתנים
   this.definitions_ = Object.create(null);
   this.setups_ = Object.create(null);
@@ -55,9 +64,7 @@ cGenerator.finish = function (code) { // אוסף הכל לקוד סופי
 
 
 
-// -------------------------------------------------------------
-
-
+// -------------------------הגנרטורים לכל בלוק-------------------------
 
 cGenerator.forBlock['text'] = function (block) {
   const text = block.getFieldValue('NAME');
@@ -171,14 +178,7 @@ cGenerator.forBlock['compare_text'] = function (block) {
 };
 cGenerator.forBlock['led_on'] = function (block) {
     const color = block.getFieldValue('COLOR');
-
-    cGenerator.definitions_['red_pin'] = '#define red_pin 17'; // פין שני בפורט ראשון
-    cGenerator.definitions_['green_pin'] = '#define green_pin 15'; // פין שני בפורט ראשון
-    cGenerator.setups_['red_pinmode'] = 'pinMode(red_pin, OUTPUT);';
-    cGenerator.setups_['green_pinmode'] = 'pinMode(green_pin, OUTPUT);';
-    cGenerator.setups_['red_setlow'] = 'digitalWrite(red_pin, LOW);';
-    cGenerator.setups_['green_setlow'] = 'digitalWrite(green_pin, LOW);';
-
+    setupLed();
     if (color == 'RED') {
         return 'digitalWrite(red_pin, HIGH);'
     } else {
@@ -187,16 +187,7 @@ cGenerator.forBlock['led_on'] = function (block) {
 }
 cGenerator.forBlock['led_off'] = function (block) {
         return 'digitalWrite(red_pin, LOW);\ndigitalWrite(green_pin, LOW);'
-
 }
-
-
-
-
-
-
-
-
 
 //-------------------פונקציות עזר-----------------------
 function enableSerialReader() {
@@ -220,7 +211,7 @@ void __usb_update() {
         strcpy(__last_msg, __rx_buf);
         __msg_ready = 1;
         __rx_idx = 0;
-        break; // עוצר כדי לעבד הודעה אחת בכל סיבוב של loop
+        break; 
       }
     } else if (__rx_idx < __RX_SIZE - 1) {
       __rx_buf[__rx_idx++] = c;
@@ -229,4 +220,30 @@ void __usb_update() {
 }`;
 
   cGenerator.loopStarts_['usb_update'] = '__usb_update();';
+}
+
+window.setPorts = function(port1Sensor, port2Sensor) { //קוראים לפעולה מהג'אבה כדי להגיד איפה מחוברים החיישנים
+  selectedPorts.port1 = port1Sensor || '';
+  selectedPorts.port2 = port2Sensor || '';
+}
+
+function getSensorPort(sensor) {
+  if (selectedPorts.port1 == sensor) {
+    return PORTS_PINS.port1;
+  }
+  if (selectedPorts.port2 == sensor) {
+    return PORTS_PINS.port2;
+  }
+  return null;
+}
+
+function setupLed() {
+  const port = getSensorPort('led');
+
+  cGenerator.definitions_['red_pin'] = `#define red_pin ${port.pin2}`;
+  cGenerator.definitions_['green_pin'] = `#define green_pin ${port.pin1}`;
+  cGenerator.setups_['red_pinmode'] = `pinMode(red_pin, OUTPUT);`;
+  cGenerator.setups_['green_pinmode'] = `pinMode(green_pin, OUTPUT);`;
+  cGenerator.setups_['red_setlow'] = `digitalWrite(red_pin, LOW);`;
+  cGenerator.setups_['green_setlow'] = `digitalWrite(green_pin, LOW);`;
 }
