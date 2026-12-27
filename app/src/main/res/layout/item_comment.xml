@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layoutDirection="rtl"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/tvAvatar"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:fontFamily="@font/rubik"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        tools:backgroundTint="#1976D2"
+        tools:text="ע" />
+
+    <TextView
+        android:id="@+id/tvCreatorName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/rubik"
+        android:maxLines="1"
+        android:textAlignment="textStart"
+        android:textColor="@color/brand_ink"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        android:layout_marginRight="4dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvAvatar"
+        app:layout_constraintRight_toLeftOf="@id/tvAvatar"
+        app:layout_constraintTop_toTopOf="@+id/tvAvatar"
+        tools:text="ישראל ישראלי" />
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/rubik"
+        android:textAlignment="textStart"
+        android:textSize="12sp"
+        android:textColor="@color/brand_text_muted"
+        app:layout_constraintTop_toBottomOf="@id/tvAvatar"
+        app:layout_constraintRight_toRightOf="parent"
+        tools:text="זה הפרויקט הכי מגניב שראיתי!"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
