@@ -26,3 +26,4 @@ dependencyResolutionManagement {
 rootProject.name = "Devbox"
 include(":app")
 include(":FlashingService")
+include(":API")
