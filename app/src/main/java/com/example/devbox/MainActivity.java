@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.devbox.db.Student;
 import com.example.devbox.ui.DepthButton;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -26,6 +27,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvFullname;
     private TextView tvSchool;
     private Button btNegev;
+
+
+    private BottomSheetDialog dSettings;
+
 
 
     @Override
@@ -52,6 +57,10 @@ public class MainActivity extends AppCompatActivity {
             tvFullname.setText(currentStudent.getFullName());
             tvSchool.setText(currentStudent.getSchool());
         });
+
+        dSettings = new BottomSheetDialog(this);
+        dSettings.setContentView(R.layout.dialog_qrscanner);
+        dSettings.show();
 
         btnNewProject.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, EditorActivity.class));

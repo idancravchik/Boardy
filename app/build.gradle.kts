@@ -36,6 +36,7 @@ android {
 
 dependencies {
     implementation(project(":FlashingService"))
+    implementation(libs.camera.view)
     implementation(libs.usb.serial.for1.android)
     implementation(libs.okhttp)
     implementation(libs.vectordrawable.seekable)
