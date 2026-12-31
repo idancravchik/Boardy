@@ -175,7 +175,7 @@ public class UploaderActivity extends AppCompatActivity {
 
             @Override
             public void onSuccess() {
-                btnUpload.playFinishAnimation(() -> updateProcess(UploaderState.UPLOAD_FINISHED));
+                btnUpload.playFinish(() -> updateProcess(UploaderState.UPLOAD_FINISHED));
                 if (flasher != null) {
                     flasher.stopWatchingBoard();
                 }

@@ -77,6 +77,7 @@ public class UploadHoldButton extends AppCompatImageView {
         this.onUploadTriggerListener = listener;
     }
 
+    //מנהל את הטיימר וההחזקה של הכפתור בהתחלה
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
@@ -114,6 +115,7 @@ public class UploadHoldButton extends AppCompatImageView {
         return super.onTouchEvent(event);
     }
 
+    //משבית לחיצה ועובר לטעינה ומקפיץ את הליסנר של ההעלאה
     private void switchToLoader() {
         if (loaderAvd != null) return;
         if (timer.getAnimatedValue() != null && (int) timer.getAnimatedValue() == maxDuration) {
@@ -129,12 +131,12 @@ public class UploadHoldButton extends AppCompatImageView {
         }
     }
 
-    public void playFinishAnimation(@Nullable Runnable onAnimationEnd) {
+    //מפעיל את האנימציית סום ומקפיץ את הליסנר של הסיום
+    public void playFinish(@Nullable Runnable onAnimationEnd) {
         if (loaderAvd != null) {
             loaderAvd.stop();
         }
-        SeekableAnimatedVectorDrawable finishAvd =
-                SeekableAnimatedVectorDrawable.create(getContext(), R.drawable.avd_upload_finish);
+        SeekableAnimatedVectorDrawable finishAvd = SeekableAnimatedVectorDrawable.create(getContext(), R.drawable.avd_upload_finish);
         setImageDrawable(finishAvd);
 
         if (finishAvd != null) {
@@ -157,6 +159,7 @@ public class UploadHoldButton extends AppCompatImageView {
         }
     }
 
+    //מאפס לפי החלק שבו נמצאים
     public void reset() {
         timer.cancel();
         if (seHold != null && seHold.isPlaying()) {
@@ -173,6 +176,7 @@ public class UploadHoldButton extends AppCompatImageView {
         setClickable(true);
     }
 
+    //פעולת הניתוק כמו ondestroy
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
